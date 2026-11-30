@@ -34,3 +34,6 @@ projects/*/work/preview_*
 
 # the README showreel is the one video that ships
 !docs/showreel.mp4
+
+# personal launch drafts
+launch/
