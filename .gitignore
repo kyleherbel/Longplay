@@ -31,3 +31,6 @@ research/
 # scratch analysis
 *.npz
 projects/*/work/preview_*
+
+# the README showreel is the one video that ships
+!docs/showreel.mp4
