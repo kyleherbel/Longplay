@@ -1,0 +1,198 @@
+[00:00.00] Google just released a brand new AI model called Gemini 4 Neon, and a lot of people are saying it's the first Google model that can keep up with GLOD.
+[00:08.24] On an independent leaderboard, Neon scores just above Claude Opus 5 .5, one of the leading thinking models currently available.
+[00:16.85] On Google's price list, it also apparently costs about 25 % less to use than some of the leading frontier models, where you still get the best answers possible.
+[00:25.66] So the real question here is, should you switch back to Google Gemini?
+[00:29.33] In this video, we're going to take a look at what Google actually released to test Neon against some of the leading frontier models available, and figure out if you should switch or if you shouldn't.
+[00:40.11] In this video, we'll be testing two different models, and they're both gonna be building the same five things.
+[00:45.11] A website, a 3D scene, an animated explainer, a copy of a real website from a screenshot, and even a 3D racing game.
+[00:52.59] For every single build that we do, I'm gonna be checking three important things.
+[00:56.89] I wanna know which version looks and works better.
+[01:00.06] Which one finished first, and whether either one needed help to get to the final output that I was happy with.
+[01:06.43] Let's first start with what Google released because the names are a little bit confusing here.
+[01:11.44] Neon actually was released on November 18th, 2026, and it's part of a new family of models that Google calls Gemini 4.
+[01:21.18] Google named each model in the family after a specific element from the periodic table.
+[01:27.65] Which is kind of an interesting and fun to look at name scheme.
+[01:30.89] The easiest way to think about it is it's small, medium, and large.
+[01:34.96] These models are all built to do different things.
+[01:37.68] Hydrogen, for example, is their smallest model, and it's built for just quick, everyday questions.
+[01:42.90] Neon is their media model, and it's the one that you get on Google's regular paid AI plans.
+[01:48.64] And if you want the most amount of compute available, you can use something like Carbon, which is their largest AI model.
+[01:55.11] It is the slowest of the three, and in Gemini's app, it's also one of Google's most expensive plans, which is their Ultra plan.
+[02:01.95] Now, if you currently are using Cloud AI, here's how they basically stack up compared to their offers.
+[02:08.13] Neon is basically Google's answer to Claude Opus, and Garbon is Google's answer to Claude Fable.
+[02:14.27] That's why this whole entire video is gonna be putting up specifically Google Neon versus Claude Opus 5 .5.
+[02:21.11] There was also a model called Argon, but Google has since replaced it with Neon within the Gemini app, meaning that that one is basically kind of depreciated now.
+[02:30.35] In the app's model menu, Neon doesn't actually show up under its own name.
+[02:34.90] It's listed as a deeper analysis, so that you have the option to pick up if you want to try it.
+[02:40.93] Now let's go ahead and take a look at the numbers that are available.
+[02:44.36] Because there is some reason here that obviously everybody is talking about this AI model.
+[02:50.37] Google actually went ahead and published a full chart comparing both Neon and Glut Opus 515 on a ton of different tests.
+[02:58.54] Neon comes out ahead on, believe it or not, most of them.
+[03:01.91] Cloud only stays in front on just two different coding tests, and it's only really at a one -point margin.
+[03:07.66] the biggest gap on Google's chart is a test about finding details that are buried deep inside very long documents.
+[03:14.90] Neon was able to score about 95 % on the test while Gluad was only able to score about 67%.
+[03:21.77] Meaning, of course, that Neon is gonna be much more efficient at combing through different types of documents and being able to extract information out of them.
+[03:30.54] Now, of course, this is obviously based on Google's own grading of their own model, and you definitely want to check out those independent numbers out there to see which of these models are going to be the better one.
+[03:41.89] There's also a group called Artificial Analysis that runs the same set of tests on every major model that gets published and then obviously they give you the results.
+[03:50.60] And according to their leaderboard, Neon is at its highest setting scores just a few points above Claude Opus 5 .5, but obviously as I just said, you do need to have it on the highest settings possible to make that work.
+[04:02.71] When Neon came out, that put it in third over all their board.
+[04:06.54] The only two of their models ahead of it were GPT -6 .2 Astra and Claude Fable 5 .2.
+[04:12.09] They also drew equity costs to run each of these tasks on each model, as each model's top settings, Neon costs about $6 per task, while Claude Opus 5 .5 costs about $10 per task.
+[04:23.63] So, ultimately, on paper, Neon looks a little smarter and cheaper than Glaude, even if it's working at the same thinking level.
+[04:31.07] But, obviously, a score on a leaderboard doesn't really tell you everything, and there's plenty of other tests that we personally can run to figure out which of these models is better and whether or not you should be using them.
+[04:42.48] Now, before we actually show you what we started to build, let's talk about price for both of these platforms, since that's a huge determinator for many of you out there who want to start using AI.
+[04:52.36] If you use the application version, this is pretty much almost the exact same.
+[04:57.33] Google's AI Pro plan at the time of making this video was only $19 .99 a month, and that includes Neon, while Glodbro's plan is about $20 a month, and that obviously includes Opus.
+[05:09.44] So, if you use the apps, price isn't really gonna matter too much here.
+[05:13.48] Now here's how I set up the test to keep them fair, ultimately, so that way there's no bias happening in comparing these two different models.
+[05:20.75] Both models got the exact same prompt word for word.
+[05:24.86] I ran Neon in the Gemini app with Canvas turned on and I ran Glod Opus 5 .5 in the Glod app.
+[05:31.08] Both were on the $20 a month plans, respectively.
+[05:34.23] Now, if you're wondering what Canvas is, it's basically a part of the Gemini app that builds things that you can click on, like websites and games.
+[05:42.21] And, obviously, it shows them right next to the JAD option so you can see it actively in real time what you're building.
+[05:48.25] The GLON app does something very similar to this with artifacts, so we'll be able to use that as a direct comparison.
+[05:54.52] When I went to run this test, each model got one try at each build.
+[05:59.66] If a build came back broken or unfinished, it got one follow -up message asking it to fix that issue, and then I basically just told it every time that it happened.
+[06:08.83] I went ahead and even -timed every single build from the moment I sent the prompt to the moment the result was ready to use.
+[06:15.03] That way we have a clear idea of the overall length of time for responses that we're getting from both Neon and Opus.
+[06:22.08] If you guys want to recreate the exact same things we're building in these tests and you want to copy those prompts that are used, go ahead and join the AI Learning Lab with that first link down in the description.
+[06:31.88] It's a completely free to join AI Learning Group where we teach you everything you need to know to not get replaced by AI, but learn how to use it in your job, your business, or even your personal life.
+[06:42.57] Let's go ahead and get started with building our website.
+[06:45.90] I went ahead and asked both models to build a website for a completely made -up tour company that runs northern light trips to Iceland.
+[06:53.51] As you scroll down the page, the overall theme should change from day to night, and the northern light should appear as you get down to the booking section.
+[07:01.69] At the bottom of the page, there should be a trip planner where you basically pick your dates, the number of people, and then it adds up and gives you the total price for your potential trip that you want to take.
+[07:11.43] In order to get this right, the model has to design a good -looking page.
+[07:15.52] Also, it needs to tie in an animation that fits the specific scrolling thing that we talked about, and it even needs to build a price calculator that obviously works.
+[07:23.68] Now when we went to use Neon, it actually needed a follow -up message when we were doing this build.
+[07:28.48] It's very first version ended up stopping before the trip planner was even finished, so I had to ask it to finish the page, and then the second version is the one that you're seeing right here.
+[07:38.26] And then, as you can see right here, this is Neon's website on the left.
+[07:42.41] You'll see that as I do scroll down the page, we're getting a little bit of that sky scroll animation that I just talked about, where you have the northern lights kind of fading in about halfway down the page, which obviously looks pretty good.
+[07:55.69] and I think that this actually came out pretty decently, even with a little bit of extra input that I had to put in.
+[08:00.51] And if we take a look down here, you'll see that the trip planner actually works pretty well as well.
+[08:05.21] I basically just have to change the number of people from two to four, and then the price updates pretty much immediately, which looks really good.
+[08:12.43] Now, one of the problems with Neon's version is, unfortunately, the amount of text on this page.
+[08:17.56] You'll see here that pretty much every section has super long paragraphs about the tours, the guides, the weather, and it just kind of makes the overall page feel a little crowded.
+[08:28.34] Now what we're gonna do is move on to Claude's website and see what that version ends up looking like.
+[08:33.95] As you can see right here, the scroll animation is definitely a whole lot smoother, and the northern lights move across that sky in a much more kind of natural look that I think most of us would be much more familiar and comfortable looking at.
+[08:47.76] One of the things you'll also kind of vaguely notice here is that Glotta also kept the text much shorter than Neon did.
+[08:56.09] and it really lets the, kind of, sky animation that we dictated fill most of the screen here.
+[09:01.44] That way the page is just so much easier to look at.
+[09:04.48] Also, if we take a look down here at the actual trip, you'll see that that works really well.
+[09:09.02] and even shows you a short little summary of your trip before you hit the book button, which is kind of a nice touch that I didn't even specify.
+[09:15.89] So, if we do take a look at these two designs by side, I think that we all will agree that Gawd is definitely gonna win in this case.
+[09:24.43] Now, granted, both websites do work here, but I do think that from a design aesthetic standpoint, Cloud is definitely the winner here, and definitely looks a whole lot better as well.
+[09:35.48] Now, how long did it take us to get through that first test?
+[09:39.12] We saw, basically, the quad was able to finish first, and it didn't actually need any extra input on my part to get finished in a timely manner.
+[09:48.09] Nia, unfortunately, took just a little bit longer, and it was noticeably longer.
+[09:52.42] And that's obviously before you count up all the follow -up messages that I had to send in order for it to basically finish doing what it's supposed to be doing.
+[10:00.15] so, after that first bill, Quad is ahead about 1 -0 right now.
+[10:04.57] But, I encourage you to stick around to the end of this video.
+[10:06.84] There are definitely going to be some big surprises from Neon that you aren't going to be prepared for.
+[10:11.54] The second build is a 3D scene.
+[10:13.98] Because 3D is where a lot of the excitement around Neon has actually originally been coming from, and what most people on the internet are actually talking about with this model right now.
+[10:22.49] Well, all I had to do is I basically asked both models to build a 3D aquarium that runs locally within my browser.
+[10:30.16] I said that the fish should basically kind of swim around in groups and the light should come down through the water in rays.
+[10:37.44] I also wanted it to react to you when you click, so the fish food should drop into the tank and the fish should, you know, like, swim over and eat it, basically.
+[10:46.58] And in order to actually pull this off, the model has to make the fish move like a real school of fish would and make them react to something that you do within the tank.
+[10:55.99] So, this was the result.
+[10:57.79] Here is Neon's Aquarium that you can see on the left.
+[11:00.83] You'll see that the fish is obviously swimming in proper schools or groups and they turn together, which is actually kind of the hardest part of getting this build right.
+[11:10.35] as you can see, when I click, the food kind of sinks very slowly into the tank and the fish glows into it, kind of break away from the group to go get it.
+[11:17.88] And that's pretty much exactly what I asked for.
+[11:19.88] All right, and then on the right we can see Glawad's Aquarium, which is gonna be a little bit, kind of different to what we originally asked it to do.
+[11:26.72] Water looks a little better with definitely some clear light rays and bubbles rising up from the bottom of the tank.
+[11:32.36] The beating works pretty well in Gwad's version 2, but the fish swim to the food not really in as much of a emotional line, if you will.
+[11:40.02] It's kind of a straight line.
+[11:41.28] There's not a lot of, kind of, flair to it.
+[11:43.52] Not a lot of realism.
+[11:44.47] Honestly, this one is a pretty close call.
+[11:47.40] I think that Neon's fish definitely behave more like real fish, and Glood's water unfortunately looks just a little nicer.
+[11:54.28] Ooh, it's kind of a toss -up here.
+[11:55.58] So, for this one, I'm gonna go ahead and call it a tie.
+[11:57.91] It will give one point to Neon and one point to Glaude.
+[12:00.55] That way these models are now officially neck and neck in terms of capabilities and my personal ranking.
+[12:05.89] Now the third build we're gonna get into is animation.
+[12:08.39] This is going to test whether the model can properly plan out a short video with timing and movement instead of just building a page that sits still and doesn't do anything.
+[12:17.64] I went ahead and asked both models for a simple 20 second animated explainer that shows how Rocket gets into space.
+[12:25.38] I said it should show the launch, the bottom part of the rocket falling away, and the rocket essentially settling into orbit around the Earth with a short label for each step.
+[12:33.92] Here's basically Neon's animation on the left.
+[12:36.66] Starts with a simple gun down and then the rocket lifts off with a trail of smoke behind it.
+[12:41.43] Part way up, the bottom part breaks off and falls back to Earth.
+[12:44.23] And at the very end it pulls back and you can kind of see the rocket going around the whole planet with every step labeled along the way, which is pretty impressive.
+[12:52.30] And then up on the right here we have Glod's animation.
+[12:56.14] It's pretty clean, pretty easy to follow, and the labels are just a little easier to read, in my opinion, than Neon's version.
+[13:03.82] I will say for this one, though, there's definitely a lot less happening on the screen, especially if you compare this to Claude's version.
+[13:10.60] The orbit at the end is just kind of a small dot going around in a circle, so it feels more like a kind of diagram rather than an actual video.
+[13:18.53] I'm gonna go ahead and give the winner of this one to Neon.
+[13:21.65] I just think Neon's version really went after what I was looking for and just did a much better job of building the thing that I wanted.
+[13:29.71] So, that brings us to a score of 1 -2 -U -N -I -A -N being in the lead.
+[13:34.41] Now, for Animated Exploers, Neon gave me the more interesting first draft.
+[13:38.93] You can always ask to make the labels bigger afterwards too, just as a little caveat there.
+[13:43.46] And for the fourth build, I went ahead and gave both models a screenshot of a real website homepage, and I basically asked them to rebuild it as a working page.
+[13:53.43] I used a screenshot of the Airbnb homepage.
+[13:56.23] It has a search bar at the top, a row of category icons under it, and a grid of homes with, obviously, their prices.
+[14:02.61] The prompt then asked for the same exact layout with buttons that work.
+[14:07.28] It also asked for a search bar that filters the homes specifically as you type.
+[14:12.28] And getting the general layout right is pretty easy for this.
+[14:15.35] You can copy the spacing, the sizing, and small details.
+[14:18.53] That's gonna be kind of the harder part.
+[14:20.06] So, up first on the left is Neon's copy.
+[14:23.20] The layout is very close in terms of the category icons.
+[14:27.41] They're all there.
+[14:28.07] The search bar does filter the homes when I type in a specific name of a home.
+[14:32.61] But unfortunately it does look like the spacing is off in just a few of these places.
+[14:37.31] The photos of the homes are definitely a whole lot smaller, and they're a little bit more crowded than they are in the screenshot example.
+[14:43.75] And if you put this X to a real page, you can definitely tell it's a copy.
+[14:48.29] Now, up on the right, we have Claude's copy, which is still very close to the screenshot from the rounded search bar to even that little heart icon on each of the homepage options.
+[14:57.90] No, the search bar filters the homes here too.
+[15:00.37] Glott even added the little arrows on each photo that let you flip through pictures of a home, even though I never really asked for that, which is pretty cool.
+[15:07.91] I'm gonna give this one to Gwad, so that brings our total score for both of these models, 2 -2, and that brings us into the very final test, which is gonna be the ultimate tiebreaker.
+[15:18.55] Now, for this very final test that we'll be running, we are going to be building a 3D kart racing game.
+[15:23.95] Just like Mario Kart or any of those other popular kart racing games out there.
+[15:27.36] Basically, each of these models is going to build a locally built 3D kart racing game that we can basically use to play and have fun with.
+[15:37.09] It doesn't have to be, like, a official old, you know, member -facing game where people are gonna pay money for.
+[15:41.97] This is just kind of a fun experiment and idea, obviously.
+[15:44.41] And up first, on the left, we have Neon's Game.
+[15:47.68] Now, as you can see when I go through this, this does run pretty smoothly.
+[15:52.02] The controls feel pretty good.
+[15:53.49] Drifting around the corners works the way you kind of would expect it to, and overall, I like kind of the overall feel of the game.
+[16:00.03] You'll even see, too, that there are computers or CPUs that are also drivers in the race, and they drive properly.
+[16:06.60] they don't get, like, stuck on walls, or they don't kind of glitch out or anything like that.
+[16:10.50] And, one of the things you'll also see here is that there is a lap.
+[16:13.44] Counter, and it works.
+[16:14.62] It doesn't just, you know, do nothing when you go across the finish line.
+[16:17.72] It either goes up...
+[16:18.85] Or it finishes the race if it's, you know, third lap or whatever.
+[16:21.98] Now, one of the problems with Neon's game is...
+[16:24.95] Generally speaking, how it looks.
+[16:26.63] The track and the guards are very plain, with - Pretty simple blocks, flag colors, things that...
+[16:32.19] For most people, I think, would look at this and say, this doesn't look like a very...
+[16:36.06] Visually appealing, I'll get in.
+[16:37.48] but it is impressive that...
+[16:38.73] As far as game mechanics go, it got everything right.
+[16:41.43] Now, let's go ahead and take a quick look at the GLaD version, which is gonna be on the right.
+[16:45.61] Now, this one definitely looks a whole lot better.
+[16:47.74] This one has palm trees and waves along the edge of the track, and the carts actually look like real go -karts.
+[16:54.72] The boost box is, which is kind of cool, I didn't even specify to do that.
+[16:58.31] those are little pickup items that you can get, which basically kind of speed your overall system up, which I think is really cool, I like that.
+[17:05.10] and then there's just basically a lot more happening on the screen at any given moment.
+[17:09.32] It's not really as bland or kind of boring.
+[17:12.30] Unfortunately, as the neon version.
+[17:14.77] So, which of these games would I rather play?
+[17:17.12] To be honest with you, I'd probably rather play Glaud's game, which unfortunately does mean that Glaud is gonna go ahead and take the W in this video with 3 -2.
+[17:26.78] Now, does that mean I don't recommend that you switch back over to Gemini and start using Neon?
+[17:32.80] Not necessarily.
+[17:33.75] I still think that it is a good model and I think that there are plenty of improvements that they've made to really start competing with these other frontier AI companies.
+[17:42.80] I still think, unfortunately, it's still quite a ways to go, but I do think that Gemini is useful for, more than likely speaking, business use cases rather than, you know, these kind of, maybe you'll call them silly examples of building 3D games or websites or things like that.
+[17:59.36] This isn't necessarily a coding specific model.
+[18:02.42] This is a model specifically designed, for things like paperwork, customer service, or large white -colored jobs, or things like that.
+[18:10.32] Let me know down in the comments what you guys think.
+[18:12.27] If you guys want to copy any of the builds that we made inside of this video, or you want to learn how to start using this inside of your own business, go ahead and join completely for free our school community with that first link down in the description.
+[18:22.54] Every single asset and resource that I post on this YouTube channel gets posted in that community, and you can download it for completely.
+[18:28.61] Free.
+[18:28.97] Go ahead and join me with that first thing down in the description.
+[18:30.53] And if you want to start building AI employees to run your business 24 -7, you can join our paid school community where we just give you everything we build for our personal business.
+[18:39.11] It runs this YouTube channel, runs my school community, does my cold email outreach, it does everything.
+[18:43.62] And you can download all of those, $9 a month, through the AI Employee Lab.
+[18:47.46] That'll be the second link in the description.
+[18:49.13] Other than that, though, hit that subscribe button, and I'll see you guys in the next video.

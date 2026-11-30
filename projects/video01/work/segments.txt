@@ -1,0 +1,249 @@
+    1.9-   10.3 Google just released a brand new AI model called Gemini 4 Neon and a lot of people are saying it's the first Google model that can keep up with GLOD.
+   12.4-   21.3 On an independent leaderboard, Neon scores just above GLOD Opus 5.5, one of the leading thinking models currently available.
+   21.3-   31.9 On Google's price list, it also apparently costs about 25% less to use than some of the
+   31.9-   35.5 leading frontier models where you still get the best answers possible.
+   35.8-   39.6 So the real question here is, should you switch back to Google Gemini?
+   39.8-   44.8 In this video, we're going to take a look at what Google actually released to test Neon
+   44.8-   49.9 against some of the leading frontier models available and figure out if you should switch
+   49.9-   50.8 or if you shouldn't.
+   53.2-   58.0 Both models are building, in this video we'll be testing two different models and they're
+   58.0-   60.1 both going to be building the same five things.
+   60.3-   65.6 A website, a 3D scene, an animated explainer, a copy of a real website from a screenshot
+   65.6-   67.6 and even a 3D racing game.
+   68.1-   72.5 For every single build that we do, I'm going to be checking three important things.
+   72.9-   79.3 I want to know which version looks and works better, which one finished first, and whether
+   79.3-   83.2 either one needed help to get to the final output that I was happy with.
+   84.9-   90.3 Let's first start with what Google released because the names are a little bit confusing here.
+   92.0-   95.1 Neon actually was released on November 18th,
+   95.2-  101.4 2026, and it's part of a new family of models that Google calls Gemini 4.
+  101.8-  108.7 Google named each model in the family after a specific element from the periodic table.
+  109.3-  112.5 which is kind of an interesting and fun to look at name scheme.
+  113.3-  117.4 The easiest way to think about it in its small, medium, and large.
+  117.4-  120.2 These models are all built to do different things.
+  120.7-  125.7 Hydrogen, for example, is their smallest model, and it's built for just quick, everyday questions.
+  126.5-  132.3 Neon is their media model, and it's the one that you get on Google's regular paid AI plans.
+  133.1-  138.0 And if you want the most amount of compute available, you can use something like Carbon,
+  138.0-  142.9 which is their largest AI model. It is the slowest of the three, and in Gemini Zap,
+  143.0-  146.9 it's also one of Google's most expensive plans, which is their Ultra plan.
+  148.1-  154.1 Now, if you currently are using Cloud AI, here's how they basically stack up compared to their
+  154.1-  160.6 offers. Neon is basically Google's answer to Cloud Opus, and Carbon is Google's answer to
+  160.6-  165.7 Cloud Fable. That's why this whole entire video is going to be putting up specifically Google
+  165.7-  173.9 Neon versus Glod Opus 5.5. There was also a model called Argon, but Google has since replaced it
+  173.9-  178.7 with Neon within the Gemini app, meaning that that one is basically kind of depreciated now.
+  179.2-  185.6 In the app's model menu, Neon doesn't actually show up under its own name. It's listed as a
+  185.6-  191.9 deeper analysis so that you have the option to pick up if you want to try it. Now let's go ahead
+  191.9-  194.3 and take a look at the numbers that are available.
+  194.8-  200.8 Because there is some reason here that obviously everybody is talking about this AI model.
+  203.5-  209.8 Google actually went ahead and published a full chart comparing both Neon and Cloud Opus 5.5
+  209.8-  211.8 on a ton of different tests.
+  212.4-  215.9 Neon comes out ahead on, believe it or not, most of them.
+  216.6-  219.4 Cloud only stays in front on just two different coding tests
+  219.4-  221.7 and it's only really about a one-point margin.
+  222.5-  231.3 The biggest gap on Google's chart is a test about finding details that are buried deep inside very long documents.
+  232.0-  238.9 Neon was able to score about 95% on the test while God was only able to score about 67%.
+  238.9-  248.2 Meaning of course that Neon is going to be much more efficient at combing through different types of documents and being able to extract information out of them.
+  250.3-  256.7 now of course this is obviously based on google's own grading of their own model and you definitely
+  256.7-  261.2 want to check out those independent numbers out there to see which of these models are going to
+  261.2-  266.7 be the better one there's also a group called artificial analysis that runs the same set of
+  266.7-  271.5 tests on every major model that gets published and then obviously they give you the results
+  271.5-  277.8 and according to their leaderboard neon is at its highest setting scores just a few points above
+  277.8-  282.8 Claude Opus 5.5, but obviously as I just said, you do need to have it on the highest settings
+  282.8-  289.9 possible to make that work. When Neon came out, that put it in third overall their board. The
+  289.9-  297.6 only two of their models ahead of it were GPT 6.2 Astra and Claude Fable 5.2. They also drank what
+  297.6-  303.2 it cost to run each of these tests on each model. As each model's top settings, Neon costs about
+  303.2-  308.0 6 dollars per task while GLaD Opus 5.5 costs about 10 dollars per task.
+  309.9-  315.4 So ultimately on paper Neon looks a little smarter and cheaper than GLaD even if it's
+  315.4-  317.2 working at the same thinking level.
+  318.6-  323.0 But obviously a score on the leaderboard doesn't really tell you everything and there's plenty
+  323.0-  327.6 of other tests that we personally can run to figure out which of these models is better
+  327.6-  329.6 and whether or not you should be using them.
+  332.8-  337.4 Now before we actually show you what we started to build, let's talk about price for both
+  337.4-  342.3 of these platforms since that's a huge determinator for many of you out there who want to start
+  342.3-  342.8 using AI.
+  344.8-  349.9 If you use the application version, the price is pretty much almost the exact same.
+  350.3-  356.5 Google's AI Pro plan at the time of making this video was only $19.99 a month and that
+  356.5-  361.8 That includes Neon, while Glodbro's plan is about $20 a month and that obviously includes
+  361.8-  362.4 Opus.
+  364.4-  368.3 So if you use the app's price isn't really going to matter too much here.
+  380.8-  386.0 Now here's how I set up the test to keep them fair ultimately so that way there's no bias
+  386.0-  392.2 happening in comparing these two different models. Both models got the exact same prompt
+  392.2-  399.3 word for word. I ran Neon in the Gemini app with Canvas turned on and I ran Glod Opus 5.5 in the
+  399.3-  406.2 Glod app. Both were on the $20 a month plans respectively. Now if you're wondering what
+  406.2-  411.5 Canvas is, it's basically a part of the Gemini app that builds things that you can click on like
+  411.5-  417.5 websites and games and obviously it shows them right next to the JAD options you can see actively
+  417.5-  423.0 in real time what you're building. The GoAdab does something very similar to this with artifacts,
+  423.5-  428.9 so we'll be able to use that as a direct comparison. When I went to run this test,
+  429.2-  435.3 each model got one try at each build. If a build came back broken or unfinished,
+  435.6-  440.6 it got one follow-up message asking it to fix that issue, and then I basically just told it
+  440.6-  447.5 every time that happened. I went ahead and even timed every single build from the moment I sent
+  447.5-  452.1 the prompt to the moment the result was ready to use. That way we have a clear idea of the
+  452.1-  457.3 overall length of time for responses that we're getting from both Neon and Opus.
+  459.5-  463.8 If you guys want to recreate the exact same things we're building in these tests and you
+  463.8-  468.6 want to copy those prompts that I used, go ahead and join the AI Learning Lab with that first link
+  470.6-  476.0 free to join AI Learning Group where we teach you everything you need to know to not get replaced
+  476.0-  481.6 by AI but learn how to use it in your job, your business, or even your personal life. That's going
+  481.6-  485.9 to be the first link down in the description. It's completely free to join. Let's go ahead and get
+  485.9-  491.7 started with building our website. I went ahead and asked both models to build a website for a
+  491.7-  497.9 completely made-up tour company that runs northern light trips to Iceland. As you scroll down the page,
+  497.9-  500.5 the sky should slowly change from night
+  500.5-  501.4 or from day
+  501.4-  503.0 as you scroll down the page
+  503.0-  506.2 the overall theme should change from day to night
+  506.2-  507.8 and the northern light should appear
+  507.8-  510.0 as you get down to the booking section
+  510.0-  511.7 at the bottom of the page
+  511.7-  512.9 there should be a triplet
+  513.5-  514.0 basically
+  539.2-  542.0 At the bottom of the page there should be a trip planner.
+  546.8-  554.3 At the bottom of the page there should be a trip planner where you basically pick your
+  554.3-  558.7 dates, the number of people, and then it adds up and gives you the total price for your
+  558.7-  560.2 potential drip that you want to take.
+  560.6-  564.8 In order to get this right, the model has to design a good looking page.
+  565.0-  569.6 Also it needs to tie in an animation that fits the specific scrolling thing that we talked
+  569.6-  573.3 about and it even needs to build a price calculator that obviously works.
+  576.6-  578.8 Needed a bit of a follow up message on this build.
+  578.8-  581.1 It's first version actually ended up st-
+  581.1-  581.5 Uhhh
+  588.6-  593.7 Now when we went to GoUse Neon, it actually needed a follow up message when we were doing this build.
+  594.0-  600.8 It's very first version ended up stopping before the drip planner was even finished, so I had to ask it to finish the page,
+  601.0-  603.9 and then the second version is the one that you're seeing right here.
+  621.7-  628.2 and then as you can see right here this is neon's website on the left you'll see that as i do scroll
+  628.2-  633.1 down the page we're getting a little bit of that sky scroll animation that i just talked about
+  633.1-  638.1 where you have the northern lights kind of fading in about halfway down the page which
+  638.1-  643.6 obviously looks pretty good and I think that this actually came out pretty decently even with a
+  643.6-  647.8 little bit of extra input that I had to put in and if we take a look down here you'll see that the
+  647.8-  653.5 trip planner actually works pretty well as well I basically just have to change the number of people
+  653.5-  658.4 from two to four and then the price updates pretty much immediately which looks really good
+  660.4-  666.5 now now one of the problems with neon's version is unfortunately the amount of text on this page
+  666.5-  677.8 You'll see here that pretty much every section has super long paragraphs about the tours, the guides, the weather, and it just kind of makes the overall page feel a little crowded.
+  681.3-  687.3 Now what we're going to do is move on to Claude's website and see what that version ends up looking like.
+  691.3-  696.4 As you can see right here, the scroll animation is definitely a whole lot smoother.
+  696.5-  701.9 and the northern lights move across that sky in a much more kind of natural look
+  701.9-  705.5 that I think most of us would be much more familiar and comfortable looking at.
+  705.7-  709.2 One of the things you'll also kind of vaguely notice here
+  709.2-  714.3 is that Claude also kept the text much shorter than Neon did.
+  714.6-  720.4 And it really lets the kind of sky animation that we dictated fill most of the screen here.
+  720.6-  723.8 That way the page is just so much easier to look at.
+  724.4-  728.8 Also, if we take a look down here at the actual trip winner, you'll see that that works really well.
+  729.1-  736.2 And even shows you a short little summary of your trip before you hit the book button, which is kind of a nice touch that I didn't even specify.
+  737.5-  746.1 So if we do take a look at these two designs by side, I think that we all will agree that GLaD is definitely going to win in this case.
+  746.1-  752.4 Now, granted, both websites do work here, but I do think that from a design aesthetic standpoint,
+  752.9-  757.6 GLaD is definitely the winner here and definitely looks a whole lot better as well.
+  760.4-  764.2 Now, how long did it take us to get through that first test?
+  764.4-  769.5 We saw basically that GLaD was able to finish first and it didn't actually need any extra
+  769.5-  773.5 input on my part to get finished in a timely manner.
+  774.4-  780.3 NEON unfortunately took just a little bit longer and it was noticeably longer and that's obviously
+  780.3-  784.8 before you count up all the follow-up messages that i had to send in order for it to basically
+  784.8-  795.3 finish doing what it's supposed to be doing so so after that first bill quad is ahead about one
+  795.3-  799.8 zero right now but i encourage you to stick around to the end of this video there are definitely
+  799.8-  803.8 it to be some big surprises from Neon that you aren't going to be prepared for.
+  804.8-  807.5 The second build is a 3D scene.
+  809.9-  815.1 Because 3D is where a lot of the excitement around Neon has actually originally been coming from
+  815.1-  818.5 and what most people on the internet are actually talking about with this model right now.
+  819.5-  825.9 What all I had to do is I basically asked both models to build a 3D aquarium that runs
+  825.9-  831.5 locally within my browser. I said that the fish should basically kind of swim around in groups
+  831.5-  838.9 and the light should come down through the water in rays. I also wanted it to react to you when you
+  838.9-  844.5 click so the fish food should drop into the tank and the fish should you know like swim over and
+  844.5-  850.7 eat it basically. And in order to actually pull this off the model has to make the fish move like
+  850.7-  856.0 a real school of fish would and make them react to something that you do within the tank.
+  860.3-  866.9 So this was the result. Here is Neon's Aquarium that you can see on the left. You'll see that the
+  866.9-  873.2 fish is obviously swimming in proper schools or groups and they turn together which is actually
+  873.2-  878.3 kind of the hardest part of getting this build right. As you can see when I click the food kind
+  878.3-  883.6 It sinks very slowly into the tank and the fish glows into it, kind of break away from the group to go get it.
+  883.9-  886.1 And that's pretty much exactly what I asked for.
+  888.2-  891.3 All right, and then on the right we can see Gwad's aquarium,
+  891.3-  895.6 which is going to be a little bit kind of different to what we originally asked it to do.
+  896.0-  901.6 Water looks a little better with definitely some clear light rays and bubbles rising up from the bottom of the tank.
+  901.9-  906.1 The beating works pretty well in Gwad's version 2, but the fish swim to the food,
+  906.1-  911.4 not really in as much of a emotional line if you will it's kind of a straight line there's not a
+  911.4-  918.2 lot of kind of flair to it not a lot of realism honestly this one is a pretty close call i think
+  918.2-  923.6 that neon's fish definitely behave more like real fish and glood's water unfortunately looks
+  923.6-  926.3 just a little nicer oh it's kind of a toss-up here
+  932.0-  935.9 so for this one i'm gonna go ahead and call it a tie it will give one point to neon
+  935.9-  941.1 and one point to GLOD that way these models are now officially neck and neck in terms of capabilities
+  941.1-  948.9 and my personal ranking. Now the third build we're going to get into is animation. This is going to
+  948.9-  954.7 test whether the model can properly plan out a short video with timing and movement instead of
+  954.7-  961.1 just building a page that sits still and doesn't do anything. I went ahead and asked both models
+  961.1-  968.1 for a simple 20 second animated explainer that shows how rocket gets into space. I said it should
+  968.1-  973.0 show the launch, the bottom part of the rocket falling away, and the rocket essentially settling
+  973.0-  979.4 into orbit around the earth with a short label for each step. Here's basically Neon's animation
+  979.4-  984.8 on the left. It starts with a simple gun down and then the rocket lifts off with a trail of smoke
+  984.8-  990.8 behind it. Partway up the bottom part breaks off and falls back to earth and at the very end it
+  990.8-  997.5 It pulls back and you can kind of see the rocket going around the whole planet with every step labeled along the way, which is pretty impressive.
+  999.5- 1003.1 And then up on the right here we have Glaude's animation.
+ 1003.5- 1011.0 It's pretty clean, pretty easy to follow, and labels are just a little easier to read in my opinion than Neon's version.
+ 1013.9- 1019.1 i will say for this one though there's definitely a lot less happening on the screen especially if
+ 1019.1- 1024.3 you compare this to glob's version the orbit at the end is just kind of a small dot going around
+ 1024.3- 1029.8 in a circle so it feels more like a kind of diagram rather than an actual video i'm going
+ 1029.8- 1035.5 to go ahead and give the winner of this one to neon i just think neon's version really went after
+ 1035.5- 1040.9 what I was looking for and just did a much better job of building the thing that I wanted.
+ 1041.7- 1046.6 So that brings us to a score of 1 to Uwe Neon being in the lead.
+ 1048.7- 1054.3 Now for Animated Exploers, Neon gave me the more interesting first draft. You can always ask
+ 1054.3- 1058.0 to make the labels bigger afterwards too, just as a little caveat there.
+ 1061.8- 1067.7 And for the fourth build, I went ahead and gave both models a screenshot of a real website
+ 1067.7- 1072.0 homepage, and I basically asked them to rebuild it as a working page.
+ 1072.2- 1077.5 I used a screenshot of the Airbnb homepage, it has a search bar at the top, a row of category
+ 1077.5- 1081.4 icons under it, and a grid of homes with obviously their prices.
+ 1085.9- 1087.6 The prompt then went ahead.
+ 1094.6- 1099.0 The prompt then asked for the same exact layout with buttons that work.
+ 1099.2- 1104.1 It also asked for a search bar that filters the homes specifically as you type.
+ 1104.8- 1108.0 And getting the general layout right is pretty easy for this.
+ 1108.0- 1111.1 So you can copy the spacing, sizing, and small details.
+ 1111.5- 1112.8 That's going to be kind of the harder part.
+ 1113.3- 1116.4 So up first on the left is Neon's copy.
+ 1116.7- 1121.1 The layout is very close in terms of the category icons.
+ 1121.3- 1121.7 They're all there.
+ 1121.9- 1126.3 The search bar does filter the homes when I type in a specific name of a home.
+ 1129.6- 1134.4 But unfortunately, it does look like the spacing is off in just a few of these places.
+ 1134.4- 1141.1 The photos of the homes are definitely a whole lot smaller and they're a little bit more crowded than they are in the screenshot example.
+ 1142.1- 1147.1 And if you put this X to a real page, you can definitely tell it's a copy.
+ 1148.0- 1157.6 Now up on the right, we have Claude's copy, which is still very close to the screenshot from the rounded search bar to even that little heart icon on each of the homepage options.
+ 1158.6- 1161.1 Now the search bar filters the homes here too.
+ 1161.3- 1165.4 Glawd even added the little arrows on each photo that let you flip through pictures of
+ 1165.4- 1168.9 a home even though I never really asked for that which is pretty cool.
+ 1169.5- 1174.8 I'm going to give this one to Glawd so that brings our total score for both of these models
+ 1174.8- 1180.3 2-2 and that brings us into the very final test which is going to be the ultimate tiebreaker.
+ 1185.1- 1189.6 now for this very final test that we'll be running we are going to be building a 3d
+ 1189.6- 1194.1 kart racing game just like mario kart or any of those other popular kart racing games out there
+ 1195.0- 1202.4 basically each of these models is going to build a locally built 3d kart racing game that we can
+ 1202.4- 1207.3 basically use to play and have fun with it doesn't have to be like a official old you know member
+ 1207.3- 1211.4 facing game where people are going to pay money for this is just kind of a fun experiment and idea
+ 1211.4- 1222.5 obviously. And up first on the left we have Neon's game. Now as you can see when I go through this
+ 1222.5- 1227.7 this does run pretty smoothly the controls feel pretty good drifting around the corners works the
+ 1227.7- 1232.4 way you kind of would expect it to and overall I like kind of the overall feel of the game.
+ 1232.4- 1238.5 you'll even see too that there are computers or cpus that are also drivers in the race and they
+ 1238.5- 1243.5 drive properly they don't get like stuck on walls or they don't kind of glitch out or anything like
+ 1243.5- 1249.0 that and one of the things you'll also see here is that there is a lap counter and it works it
+ 1249.0- 1253.8 doesn't just you know do nothing when you go across the finish line it either goes up or it
+ 1253.8- 1259.8 finishes the race if it's you know the third lap or whatever now one of the problems with neon's
+ 1259.8- 1266.0 games generally speaking how it looks the track and the cards are very plain with pretty simple
+ 1266.0- 1271.2 blocks flag colors things that for most people i think would look at this and say this doesn't look
+ 1271.2- 1278.1 like a very visually appealing video game but it is impressive that as far as game mechanics go
+ 1278.1- 1283.5 it got everything right now let's go ahead and take a quick look at the clawed version which is
+ 1283.5- 1287.9 going to be on the right now this one definitely looks a whole lot better this one has palm trees
+ 1287.9- 1294.1 and waves along the edge of the track and the karts actually look like real go-karts the boost
+ 1294.1- 1299.2 box is which is kind of cool i didn't even specify to do that those are little pickup items that you
+ 1299.2- 1304.5 can get which basically kind of speed your overall system up which i think is really cool i like that
+ 1305.1- 1309.6 and then there's just basically a lot more happening on the screen at any given moment
+ 1309.6- 1316.9 it's not really as bland or kind of boring unfortunately as the neon version so which of
+ 1316.9- 1321.3 these games that I'd rather play, to be honest with you, I'd probably rather play Glaud's game,
+ 1321.5- 1328.2 which unfortunately does mean that Glaud is going to go ahead and take the W in this video with 3-2.
+ 1328.5- 1335.0 Now, does that mean I don't recommend you switch back over to Gemini and start using Neon? Not
+ 1335.0- 1340.4 necessarily. I still think that it is a good model, and I think that there are plenty of
+ 1340.4- 1344.9 improvements that they've made to really start competing with these other frontier AI companies.
+ 1344.9- 1348.4 I still think, unfortunately, it's still quite a ways to go.
+ 1348.5- 1363.2 But I do think that Gemini is useful for, more than likely speaking, business use cases rather than these kind of, maybe you'll call them silly examples of building 3D games or websites or things like that.
+ 1363.2- 1369.0 this isn't necessarily a coding specific model this is a model specifically designed
+ 1369.0- 1375.3 for things like paperwork customer service or large white color jobs or things like that
+ 1375.3- 1379.6 let me know in the comments what you guys think if you guys want to copy any of the builds that
+ 1379.6- 1383.8 we made inside of this video or you want to learn how to start using this inside your own business
+ 1383.8- 1387.3 go ahead and join completely for free our school community with that first link down in the
+ 1387.3- 1391.8 description every single asset and resource that i post on this youtube channel gets posted in that
+ 1391.8- 1396.1 community and you can download it for completely free go ahead and join me that first thing down
+ 1396.1- 1400.6 in the description and if you want to start building ai employees to run your business 24 7
+ 1400.6- 1405.2 you can join our paid school community where we just give you everything we build for our personal
+ 1405.2- 1409.6 business it runs this youtube channel runs my school community does my cold email outreach it
+ 1409.6- 1414.4 does everything and you can download all those nine dollars a month with the ai employee lab
+ 1414.4- 1418.1 that'll be the second link in the description other than that though hit that subscribe button
+ 1418.1- 1419.6 and i'll see you guys in the next video
+ 1421.8- 1422.6 Thank you.

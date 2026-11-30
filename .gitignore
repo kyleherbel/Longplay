@@ -1,0 +1,33 @@
+# environments / deps
+.venv/
+node_modules/
+__pycache__/
+*.pyc
+.DS_Store
+
+# media and renders stay local
+*.mov
+*.mp4
+*.m4a
+*.wav
+*.webm
+*.mkv
+projects/*/work/audio16k.wav
+projects/*/work/preview16k.wav
+projects/*/work/snip_*.wav
+projects/*/work/frames/
+projects/*/out/
+projects/*/assets/
+editor/out/
+editor/public/*
+!editor/public/.gitkeep
+
+# reference-channel research (other creators' content) never leaves this machine
+research/
+
+# local tool state
+.claude/settings.local.json
+
+# scratch analysis
+*.npz
+projects/*/work/preview_*

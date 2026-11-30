@@ -1,0 +1,5 @@
+# Apple Silicon (M1+) — transcription runs on the GPU via MLX
+mlx==0.29.3
+mlx-whisper==0.4.3
+numpy==2.0.2
+pillow==11.3.0

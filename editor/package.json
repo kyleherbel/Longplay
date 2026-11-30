@@ -1,0 +1,25 @@
+{
+  "name": "ai-longform-editor",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "render": "remotion render src/index.ts",
+    "qa": "esbuild src/qa.tsx --bundle --platform=node --format=cjs --jsx=automatic --loader:.json=json --alias:@remotion/google-fonts/Inter=./qa-stubs/font.js --alias:@remotion/google-fonts/Nunito=./qa-stubs/font.js --alias:@remotion/google-fonts/Caveat=./qa-stubs/font.js --log-level=warning --outfile=out/qa.cjs && node out/qa.cjs"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.544",
+    "@remotion/google-fonts": "4.0.544",
+    "@remotion/paths": "4.0.544",
+    "@remotion/shapes": "4.0.544",
+    "@remotion/transitions": "4.0.544",
+    "lucide-react": "1.73.0",
+    "react": "19.2.0",
+    "react-dom": "19.2.0",
+    "remotion": "4.0.544"
+  },
+  "devDependencies": {
+    "@types/react": "19.2.2",
+    "typescript": "5.9.3"
+  }
+}
