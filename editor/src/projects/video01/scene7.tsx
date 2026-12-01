@@ -16,13 +16,15 @@
 //  18:34  paid          CommunityCard: AI Employee Lab (creator's saved page), $9/month, second link
 //  18:49  outro         subscribe pill, slow push on the presenter → end
 import React from "react";
-import { Briefcase, Building2, Code, Download, Gift, Mail, MessageCircle, Play, Users, Bot, Copy, Sparkles } from "lucide-react";
+import { Building2, Download, Gift, Mail, MessageCircle, Play, Users, Bot, Copy, Sparkles } from "lucide-react";
 import { Beat } from "../../Edit";
 import { Timeline } from "../../lib/timeline";
 import { BigCaption, PillStack, Roadmap } from "../../components/graphics";
 import { ScoreStrip } from "../../components/builds";
 import { CommunityCard } from "../../components/scene3";
-import { MyTake, SubscribePill } from "../../components/scene7";
+import { SubscribePill } from "../../components/scene7";
+import { KeywordPop, Punchline } from "../../components/overlays";
+import { PanelList } from "../../components/facecam";
 import { BUILDS, RESULTS, ROADMAP } from "./shared";
 
 export const scene7 = (T: Timeline): Beat[] => {
@@ -42,8 +44,8 @@ export const scene7 = (T: Timeline): Beat[] => {
   // 2. the question + "not necessarily" on the face
   {
     const s = at("switch back over"), e = at("i still think that it is"), R = r(s);
-    add({ id: "s7-not-nec", start: s, end: e, layer: "overlay", camera: { zoom: 1.22, ease: 0.3 },
-      el: <BigCaption text="Not **necessarily**" at={R(at("not necessarily"))} /> });
+    add({ id: "s7-not-nec", start: s, end: e, layer: "overlay", camera: { zoom: 1.26, whip: true }, note: "the answer → huge unboxed line + whip zoom (3 of 3)",
+      el: <Punchline text="Not **necessarily**" at={R(at("not necessarily"))} /> });
   }
   // 3. final scoreboard (per-build winners + totals as wins; spoken "3-2" not shown)
   {
@@ -67,17 +69,15 @@ export const scene7 = (T: Timeline): Beat[] => {
         { text: "Still **a ways to go**", at: R(at("ways to go")) - 0.15, tone: "negative", icon: <span style={{ fontSize: 26, fontWeight: 700 }}>!</span> },
       ]} /> });
   }
-  // 5. My take: business use cases vs "silly" coding/3D builds
-  const good = (R: (a: number) => number, shown: boolean) => ({
-    icon: <Briefcase size={46} strokeWidth={2.2} />, title: "**Business** use cases", at: shown ? -1 : R(at("business use cases")),
-  });
-  const bad = (R: (a: number) => number, shown: boolean) => ({
-    icon: <Code size={46} strokeWidth={2.2} />, title: "Coding & **3D games**", at: shown ? -1 : R(at("3d games")) - 0.2,
-  });
+  // 5. My take (an opinion → the presenter stays, half the frame): business use cases vs coding/3D builds
+  const TAKE = { kicker: "My take", title: "Gemini 4 Neon is **useful for…**" };
   {
     const s = at("but i do think that gemini"), e = at("this isn't necessarily a coding"), R = r(s);
-    add({ id: "s7-take-a", start: s, end: e, layer: "full", note: "verdict visual: columns land on their words",
-      el: <MyTake title="My **take**" chipAt={R(at("gemini is useful"))} good={good(R, false)} bad={bad(R, false)} /> });
+    add({ id: "s7-take-a", start: s, end: e, layer: "pip", cam: "half-left", note: "verdict: rows land on their words while he keeps half the frame",
+      el: <PanelList cam="half-left" {...TAKE} numbered={false} at={0.15} items={[
+        { text: "**Business** use cases", at: R(at("business use cases")), mood: "good" },
+        { text: "Coding & **3D games**", at: R(at("3d games")) - 0.2, mood: "bad" },
+      ]} /> });
   }
   // 6. "This isn't necessarily a coding-specific model" → face
   {
@@ -85,17 +85,17 @@ export const scene7 = (T: Timeline): Beat[] => {
     add({ id: "s7-not-coding", start: s, end: e, layer: "overlay", camera: { zoom: 1.2, ease: 0.25 },
       el: <BigCaption text="Not a **coding** model" at={R(at("coding specific")) - 0.3} /> });
   }
-  // 7. callback: ✕ on coding, business examples land
+  // 7. callback: same panel, the business examples land one by one
   {
     const s = at("this is a model specifically"), e = at("let me know down in the comments"), R = r(s);
-    add({ id: "s7-take-b", start: s, end: e, layer: "full", note: "callback: same board, ✕ + examples",
-      el: <MyTake title="My **take**" chipAt={-1} crossAt={0.2}
-        good={{ ...good(R, true), items: [
-          { text: "Paperwork", at: R(at("paperwork")) },
-          { text: "Customer service", at: R(at("customer service")) },
-          { text: "White-collar jobs", at: R(at("white")) },
-        ] }}
-        bad={bad(R, true)} /> });
+    add({ id: "s7-take-b", start: s, end: e, layer: "pip", cam: "half-left", note: "callback: same panel, examples added",
+      el: <PanelList cam="half-left" {...TAKE} numbered={false} at={-1} items={[
+        { text: "**Business** use cases", at: -1, mood: "good" },
+        { text: "Paperwork", at: R(at("paperwork")), mood: "neutral" },
+        { text: "Customer service", at: R(at("customer service")), mood: "neutral" },
+        { text: "White-collar jobs", at: R(at("white")), mood: "neutral" },
+        { text: "Coding & **3D games**", at: -1, mood: "bad" },
+      ]} /> });
   }
   // 8. comments
   {
@@ -115,7 +115,7 @@ export const scene7 = (T: Timeline): Beat[] => {
   // 10. free Skool community (AI Learning Lab — real page from the creator's notes)
   {
     const s = at("go ahead and join completely"), e = at("and if you want to start building"), R = r(s);
-    add({ id: "s7-free-skool", start: s, end: e, layer: "full", note: "callback of scene 3's community card",
+    add({ id: "s7-free-skool", start: s, end: e, layer: "full", cam: "bubble-mr", note: "callback of scene 3's community card; face cam on the free right side",
       el: <CommunityCard img="video01/s7/learning_lab_card.png" imgW={412} imgH={483}
         kicker="Free Skool community" title="AI Learning **Lab**"
         link={{ text: "First link in the description", at: R(at("first link")) }}
@@ -129,12 +129,12 @@ export const scene7 = (T: Timeline): Beat[] => {
   {
     const s = at("and if you want to start building"), e = at("you can join our paid"), R = r(s);
     add({ id: "s7-paid-intro", start: s, end: e, layer: "overlay", camera: { zoom: 1.18, ease: 0.3 },
-      el: <PillStack items={[{ text: "Build **AI employees** · 24/7", at: R(at("ai employees")) - 0.1, icon: <Bot size={24} /> }]} /> });
+      el: <KeywordPop text="AI employees, 24/7" at={R(at("ai employees")) - 0.1} side="right" size={72} /> });
   }
   // 12. AI Employee Lab — creator's saved Skool page (about card, member posts excluded)
   {
     const s = at("you can join our paid"), e = at("other than that though"), R = r(s);
-    add({ id: "s7-paid", start: s, end: e, layer: "full", note: "real page: creator's saved AI Employee Lab.html (about card only)",
+    add({ id: "s7-paid", start: s, end: e, layer: "full", cam: "bubble-mr", note: "real page: creator's saved AI Employee Lab.html (about card only); face cam on the free right side",
       el: <CommunityCard img="video01/s7/ai_employee_lab_card.png" imgW={410} imgH={438}
         kicker="Paid Skool community" title="AI Employee **Lab**"
         price={{ text: "$9", sub: "/ month", at: R(at("$9 a month")) }}

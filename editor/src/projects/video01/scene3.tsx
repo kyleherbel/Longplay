@@ -23,10 +23,11 @@ import { Timeline } from "../../lib/timeline";
 import { BigCaption, PillStack, Roadmap } from "../../components/graphics";
 import { ProofShot } from "../../components/realmedia";
 import { ShoulderTile } from "../../components/shoulder";
-import { AppPair, CommunityCard, PlanCompare, Rule, RulesBoard, SendTimer } from "../../components/scene3";
+import { PanelList, PanelRow } from "../../components/facecam";
+import { AppPair, CommunityCard, PlanCompare, SendTimer } from "../../components/scene3";
 import { ROADMAP } from "./shared";
 
-const I = { size: 40, strokeWidth: 2.4 };
+const I = { size: 30, strokeWidth: 2.4 };
 
 export const scene3 = (T: Timeline): Beat[] => {
   const S = T.at("now before we actually show you");
@@ -39,8 +40,8 @@ export const scene3 = (T: Timeline): Beat[] => {
   // 1. anchor: roadmap hop to "Price & test rules"
   {
     const s = S, e = at("price for both");
-    add({ id: "s3-roadmap-2", start: s, end: e, layer: "full", note: "section change → anchor returns (active 2)",
-      el: <Roadmap title="Gemini 4 Neon vs Claude" steps={ROADMAP} active={2} note="before the builds" at={0} /> });
+    add({ id: "s3-roadmap-2", start: s, end: e, layer: "full", enter: "rise", note: "section change → anchor rises over the presenter (active 2)",
+      el: <Roadmap title="Gemini 4 Neon vs Claude" steps={ROADMAP} active={2} note="before the builds" at={-0.2} /> });
   }
   // 2. both platforms → real logos beside the head
   {
@@ -60,7 +61,7 @@ export const scene3 = (T: Timeline): Beat[] => {
   // 4. real price: Google AI Pro $19.99/mo (gemini.google/subscriptions)
   {
     const s = at("google's ai pro plan"), e = at("while glodbro's plan"), R = r(s);
-    add({ id: "s3-proof-gemini", start: s, end: e, layer: "full", note: "official plans page; highlight on the spoken price",
+    add({ id: "s3-proof-gemini", start: s, end: e, layer: "full", note: "official plans page; highlight on the spoken price (no face cam: every corner of this page holds a price)",
       el: <ProofShot src="video01/s3/gemini_subs.png" url="gemini.google/subscriptions" dur={e - s} imgW={2160} imgH={3600}
         crop={{ x: 640, y: 960, w: 1180, h: 677 }} highlight={{ x: 1112, y: 1418, w: 256, h: 54, at: R(at("$19 99")) }} source="gemini.google/subscriptions (US), checked 2026-11-30" /> });
   }
@@ -89,7 +90,7 @@ export const scene3 = (T: Timeline): Beat[] => {
       el: <BigCaption text="Keeping it **fair**" at={R(at("keep them fair"))} /> });
   }
   // 8. the rules, part 1
-  const rulesA = (R: (a: number) => number, shown: boolean): Rule[] => [
+  const rulesA = (R: (a: number) => number, shown: boolean): PanelRow[] => [
     { icon: <Copy {...I} />, text: "Same prompt, **word for word**", at: shown ? -1 : R(at("exact same prompt")) },
     { logos: ["logos/gemini-icon.svg"], text: "Neon: Gemini app, **Canvas on**", at: shown ? -1 : R(at("ran neon in the gemini")) },
     { logos: ["logos/claude-icon.svg"], text: "Opus 5.5: **Claude app**", at: shown ? -1 : R(at("ran glod opus")) },
@@ -98,8 +99,8 @@ export const scene3 = (T: Timeline): Beat[] => {
     const s = at("both models got the exact"), e = at("now if you're wondering what canvas"), R = r(s);
     const rows = rulesA(R, false);
     rows.push({ logos: ["logos/google-g.svg", "logos/claude-icon.svg"], text: "Both on the **$20/mo** plan", at: R(at("both were on")) });
-    add({ id: "s3-rules-a", start: s, end: e, layer: "full", note: "rules tick in as each is said",
-      el: <RulesBoard title="The **rules**" rows={rows} slots={4} /> });
+    add({ id: "s3-rules-a", start: s, end: e, layer: "pip", cam: "half-left", note: "rules tick in as each is said; the presenter keeps half the frame while the panel slides in",
+      el: <PanelList cam="half-left" kicker="How I tested" title="The **rules**" numbered={false} items={rows} /> });
   }
   // 9. what Canvas is → Claude does the same with Artifacts (generic windows + real logos)
   {
@@ -112,17 +113,17 @@ export const scene3 = (T: Timeline): Beat[] => {
   // 10. rules, part 2 (callback: first rules already lit)
   {
     const s = at("when i went to run this test"), e = at("i went ahead and even"), R = r(s);
-    add({ id: "s3-rules-b", start: s, end: e, layer: "full", note: "callback: same board, new rows",
-      el: <RulesBoard title="The **rules**" slots={5} rows={[
+    add({ id: "s3-rules-b", start: s, end: e, layer: "pip", cam: "half-left", note: "callback: same panel, first rules already lit, two new rows",
+      el: <PanelList cam="half-left" kicker="How I tested" title="The **rules**" numbered={false} at={-1} items={[
         ...rulesA(R, true),
         { icon: <RotateCcw {...I} />, text: "**One try** per build", at: R(at("one try")) },
-        { icon: <Repeat {...I} />, text: "Broken? **One follow-up** to fix it", at: R(at("one follow")) },
+        { icon: <Repeat {...I} />, text: "Broken? **One follow-up**", at: R(at("one follow")) },
       ]} /> });
   }
   // 11. timed from send to ready
   {
     const s = at("i went ahead and even"), e = at("for responses that we're getting"), R = r(s);
-    add({ id: "s3-timer", start: s, end: e, layer: "full", note: "no times shown here (never invent numbers)",
+    add({ id: "s3-timer", start: s, end: e, layer: "full", cam: "bubble-bl", note: "no times shown here (never invent numbers); face cam in the corner",
       el: <SendTimer title="Every build **timed**" sendAt={R(at("sent the prompt"))} readyAt={R(at("ready to use"))} /> });
   }
   // (clean A-roll ~3 s: "…from both Neon and Opus")
@@ -130,7 +131,7 @@ export const scene3 = (T: Timeline): Beat[] => {
   {
     const s = at("if you guys want to recreate"), e = at("join the ai learning lab"), R = r(s);
     add({ id: "s3-prompts", start: s, end: e, layer: "overlay",
-      el: <PillStack items={[
+      el: <PillStack anchor="left" items={[
         { text: "Recreate the **builds**", at: R(at("recreate")) },
         { text: "Copy the **exact prompts**", at: R(at("copy those prompts")) },
       ]} /> });
@@ -138,7 +139,7 @@ export const scene3 = (T: Timeline): Beat[] => {
   // 13. AI Learning Lab: creator's real Skool page card
   {
     const s = at("join the ai learning lab"), e = E, R = r(s);
-    add({ id: "s3-learning-lab", start: s, end: e, layer: "full", note: "real page: skool.com/ai-learning-lab (from creator's notes.md)",
+    add({ id: "s3-learning-lab", start: s, end: e, layer: "full", cam: "bubble-mr", note: "real page: skool.com/ai-learning-lab (from creator's notes.md); the ask is made with the face on screen",
       el: <CommunityCard img="video01/s3/learning_lab_card.png" imgW={412} imgH={483}
         kicker="Free community" title="AI Learning **Lab**"
         link={{ text: "First link in the description", at: R(at("first link")) }}

@@ -25,12 +25,14 @@
 //  809.7  ScoreStrip stamp index 2 = neon  (replaces the garbled spoken "1-2" running score)
 //  814.4  overlay pills: takeaway + caveat                     "for animated explainers"
 import React from "react";
-import { Activity, Clock, Fish, MousePointerClick, Pause, Sparkles, Type, Waves } from "lucide-react";
+import { Fish, MousePointerClick, Sparkles, Type } from "lucide-react";
 import { Beat } from "../../Edit";
 import { Timeline } from "../../lib/timeline";
-import { BuildCompare, PromptCard, ScoreStrip } from "../../components/builds";
+import { BuildCompare, PromptCard, ScoreStrip, SEAM_CAM } from "../../components/builds";
 import { PillStack } from "../../components/graphics";
-import { ShoulderTile } from "../../components/shoulder";
+import { ShoulderList, ShoulderTile } from "../../components/shoulder";
+import { FloatingPills, MiniScore, SectionChip } from "../../components/overlays";
+import { PanelPrompt } from "../../components/facecam";
 import { RocketBrief } from "../../components/scene5";
 import { BUILDS, resultsBefore } from "./shared";
 
@@ -53,8 +55,11 @@ export const scene5 = (T: Timeline): Beat[] => {
   // 1. anchor returns: scoreboard, build 2 active
   {
     const s = S, e = at("because 3d is where");
-    add({ id: "s5-score-b2", start: s, end: e, layer: "full", note: "new build → scoreboard anchor, aquarium tile active",
-      el: <ScoreStrip builds={BUILDS} results={resultsBefore(1)} active={1} title="Build 2: **3D aquarium**" at={0} /> });
+    add({ id: "s5-score-b2", start: s, end: e, layer: "overlay", note: "new build → build chip + scoreboard HUD on the presenter (the full scoreboard returns only for stamps)",
+      el: <>
+        <SectionChip index={1} total={BUILDS.length} label="Build 2: 3D aquarium" at={0.15} />
+        <MiniScore results={resultsBefore(1)} at={0.5} />
+      </> });
   }
   // 2. why 3D: that's where the Neon excitement is
   {
@@ -68,16 +73,16 @@ export const scene5 = (T: Timeline): Beat[] => {
   // 3. the real prompt typing in
   {
     const s = at("well all i had to do"), e = at("and in order to actually");
-    add({ id: "s5-prompt-aquarium", start: s, end: e, layer: "full", note: "real prompt from notes.md, typed roughly in sync with his paraphrase",
-      el: <PromptCard title="Same prompt: **3D aquarium**" prompt={AQUARIUM_PROMPT} at={0.4} cps={27} maxChars={600} /> });
+    add({ id: "s5-prompt-aquarium", start: s, end: e, layer: "pip", cam: "half-left", note: "real prompt from notes.md, typed roughly in sync with his paraphrase; 24 s → the presenter keeps half the frame",
+      el: <PanelPrompt cam="half-left" kicker="Build 2" title="Same prompt: **3D aquarium**" prompt={AQUARIUM_PROMPT} at={0.8} cps={27} maxChars={600} apps={["neon", "claude"]} /> });
   }
   // 4. what it actually tests
   {
     const s = at("and in order to actually"), e = at("so this was the result"), R = r(s);
     add({ id: "s5-tests-aquarium", start: s, end: e, layer: "overlay",
-      el: <PillStack items={[
-        { text: "Move like a real **school**", at: R(at("move like a real")), icon: <Fish {...PI} /> },
-        { text: "**React** to your click", at: R(at("react to something")), icon: <MousePointerClick {...PI} /> },
+      el: <FloatingPills items={[
+        { text: "Move like a real **school**", at: R(at("move like a real")), icon: <Fish {...PI} />, slot: 1 },
+        { text: "**React** to your click", at: R(at("react to something")), icon: <MousePointerClick {...PI} />, slot: 2 },
       ]} /> });
   }
   // 5. "So, this was the result." punch-in
@@ -102,8 +107,8 @@ export const scene5 = (T: Timeline): Beat[] => {
   };
   {
     const s = at("here is neon's aquarium"), e = at("and that's pretty much exactly"), R = r(s);
-    add({ id: "s5-aq-neon", start: s, end: e, layer: "full", note: "spotlight on Neon; captions land on each observation",
-      el: <BuildCompare title="Test 2: **3D aquarium**" {...aqFootage}
+    add({ id: "s5-aq-neon", start: s, end: e, layer: "full", cam: SEAM_CAM, note: "spotlight on Neon; captions land on each observation",
+      el: <BuildCompare faceCam title="Test 2: **3D aquarium**" {...aqFootage}
         focus={[{ at: R(at("neon's aquarium")) + 0.2, side: "left" }]} captions={aqLeftCaps(R)} /> });
   }
   // 7. opinion on the face
@@ -111,33 +116,33 @@ export const scene5 = (T: Timeline): Beat[] => {
   // 8. Claude's aquarium (right)
   {
     const s = at("all right and then on the right"), e = at("honestly this one is a pretty close"), R = r(s);
-    add({ id: "s5-aq-claude", start: s, end: e, layer: "full", note: "spotlight moves to Claude; water good, feeding path straight",
-      el: <BuildCompare title="Test 2: **3D aquarium**" {...aqFootage} at={-1}
+    add({ id: "s5-aq-claude", start: s, end: e, layer: "full", cam: SEAM_CAM, note: "spotlight moves to Claude; water good, feeding path straight",
+      el: <BuildCompare faceCam title="Test 2: **3D aquarium**" {...aqFootage} at={-1}
         focus={[{ at: -1, side: "left" }, { at: R(at("on the right")), side: "right" }]}
         captions={[...aqLeftCaps(R, true), ...aqRightCaps(R)]} /> });
   }
   // 9. "pretty close call" → the two strengths on the face
   {
     const s = at("honestly this one is a pretty close"), e = at("so for this one i'm gonna go ahead and call it a tie"), R = r(s);
-    add({ id: "s5-aq-closecall", start: s, end: e, layer: "overlay", camera: { zoom: 1.12, ease: 0.4 },
-      el: <PillStack items={[
-        { text: "{neon|Neon}: more **real** fish", at: R(at("neon's fish definitely")), tone: "neon", icon: <Fish {...PI} /> },
-        { text: "{claude|Claude}: nicer **water**", at: R(at("water unfortunately")), tone: "claude", icon: <Waves {...PI} /> },
-      ]} /> });
+    add({ id: "s5-aq-closecall", start: s, end: e, layer: "overlay", camera: { zoom: 1.12, ease: 0.4 }, note: "each model's strength under its real logo, either side of the head",
+      el: <>
+        <ShoulderTile logo="logos/gemini-icon.svg" label="More **real** fish" side="left" at={R(at("neon's fish definitely"))} size={200} />
+        <ShoulderTile logo="logos/claude-icon.svg" label="Nicer **water**" side="right" at={R(at("water unfortunately"))} size={200} />
+      </> });
   }
   // 10. verdict: tie
   {
     const s = at("so for this one i'm gonna go ahead and call it a tie"), e = at("one point to neon"), R = r(s);
-    add({ id: "s5-aq-verdict", start: s, end: e, layer: "full",
-      el: <BuildCompare title="Test 2: **3D aquarium**" {...aqFootage} at={-1}
+    add({ id: "s5-aq-verdict", start: s, end: e, layer: "full", cam: SEAM_CAM,
+      el: <BuildCompare faceCam title="Test 2: **3D aquarium**" {...aqFootage} at={-1}
         captions={[...aqLeftCaps(R, true).slice(-2), ...aqRightCaps(R, true).slice(0, 2)]}
         verdict={{ text: "Tie", at: R(T.at("call it a tie", s)) + 0.25 }} /> });
   }
   // 11. scoreboard stamp: build 2 = tie
   {
     const s = at("one point to neon"), e = at("neck and neck");
-    add({ id: "s5-score-tie", start: s, end: e, layer: "full", note: "stamp the tie (no running numbers)",
-      el: <ScoreStrip builds={BUILDS} results={resultsBefore(1)} active={1} stamp={{ index: 1, result: "tie", at: 0.2 }} at={-1} /> });
+    add({ id: "s5-score-tie", start: s, end: e, layer: "overlay", note: "stamp the tie on the scoreboard HUD (no running numbers)",
+      el: <MiniScore results={resultsBefore(1)} stamp={{ index: 1, result: "tie", at: 0.7 }} at={0.1} /> });
   }
   // 12. "neck and neck" punch
   add({ id: "s5-neck-punch", start: at("neck and neck"), end: at("now the third build"), layer: "overlay", camera: { zoom: 1.2, ease: 0.25 } });
@@ -146,17 +151,20 @@ export const scene5 = (T: Timeline): Beat[] => {
   // 13. anchor: build 3 active
   {
     const s = at("now the third build"), e = at("this is going to test");
-    add({ id: "s5-score-b3", start: s, end: e, layer: "full", note: "new build → scoreboard anchor, rocket tile active",
-      el: <ScoreStrip builds={BUILDS} results={resultsBefore(2)} active={2} title="Build 3: **Animated explainer**" at={0} /> });
+    add({ id: "s5-score-b3", start: s, end: e, layer: "overlay", note: "new build → build chip + scoreboard HUD",
+      el: <>
+        <SectionChip index={2} total={BUILDS.length} label="Build 3: animated explainer" at={0.15} />
+        <MiniScore results={resultsBefore(2)} at={0.5} />
+      </> });
   }
   // 14. what this tests
   {
     const s = at("this is going to test"), e = at("i went ahead and asked both models"), R = r(s);
-    add({ id: "s5-tests-anim", start: s, end: e, layer: "overlay",
-      el: <PillStack items={[
-        { text: "Plan the **timing**", at: R(at("with timing")), icon: <Clock {...PI} /> },
-        { text: "Plan the **movement**", at: R(at("and movement")), icon: <Activity {...PI} /> },
-        { text: "Not a page that **sits still**", at: R(at("sits still")), tone: "negative", icon: <Pause {...PI} /> },
+    add({ id: "s5-tests-anim", start: s, end: e, layer: "overlay", note: "what it tests → checklist beside the head; the thing to avoid lands red",
+      el: <ShoulderList side="right" at={0.7} title="What this tests" items={[
+        { text: "Plan the **timing**", at: R(at("with timing")) },
+        { text: "Plan the **movement**", at: R(at("and movement")) },
+        { text: "A page that **sits still**", at: R(at("sits still")), mood: "bad" },
       ]} /> });
   }
   // 15. real rocket prompt
@@ -193,23 +201,23 @@ export const scene5 = (T: Timeline): Beat[] => {
   };
   {
     const s = at("here's basically neon's animation"), e = at("and then up on the right"), R = r(s);
-    add({ id: "s5-an-neon", start: s, end: e, layer: "full", note: "spotlight on Neon; each story step lands as described",
-      el: <BuildCompare title="Test 3: **Animated explainer**" {...anFootage}
+    add({ id: "s5-an-neon", start: s, end: e, layer: "full", cam: SEAM_CAM, note: "spotlight on Neon; each story step lands as described",
+      el: <BuildCompare faceCam title="Test 3: **Animated explainer**" {...anFootage}
         focus={[{ at: R(at("neon's animation")) + 0.2, side: "left" }]} captions={anLeftCaps(R)} /> });
   }
   // 19. Claude's animation (right)
   {
     const s = at("and then up on the right"), e = at("i'm gonna go ahead and give the winner"), R = r(s);
-    add({ id: "s5-an-claude", start: s, end: e, layer: "full", note: "spotlight on Claude; clean but less happening",
-      el: <BuildCompare title="Test 3: **Animated explainer**" {...anFootage} at={-1}
+    add({ id: "s5-an-claude", start: s, end: e, layer: "full", cam: SEAM_CAM, note: "spotlight on Claude; clean but less happening",
+      el: <BuildCompare faceCam title="Test 3: **Animated explainer**" {...anFootage} at={-1}
         focus={[{ at: -1, side: "left" }, { at: R(at("on the right here")), side: "right" }]}
         captions={[...anLeftCaps(R, true), ...anRightCaps(R)]} /> });
   }
   // 20. verdict: Neon wins
   {
     const s = at("i'm gonna go ahead and give the winner"), e = at("neon's version really went after"), R = r(s);
-    add({ id: "s5-an-verdict", start: s, end: e, layer: "full",
-      el: <BuildCompare title="Test 3: **Animated explainer**" {...anFootage} at={-1}
+    add({ id: "s5-an-verdict", start: s, end: e, layer: "full", cam: SEAM_CAM,
+      el: <BuildCompare faceCam title="Test 3: **Animated explainer**" {...anFootage} at={-1}
         focus={[{ at: -1, side: "both" }, { at: R(T.at("to neon", s)), side: "left" }]}
         captions={[...anLeftCaps(R, true).slice(1, 3), ...anRightCaps(R, true).slice(2, 4)]}
         verdict={{ text: "Neon wins", tone: "neon", at: R(T.at("to neon", s)) }} /> });

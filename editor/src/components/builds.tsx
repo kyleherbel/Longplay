@@ -7,8 +7,13 @@ import { Check, ArrowUp } from "lucide-react";
 import { theme, tones, Tone } from "../theme";
 import { blurIn, usePop, useSec } from "../lib/anim";
 import { Em, Logo, ModelChip, Rich, Stage, Title, WhiteCard } from "./primitives";
+import { CamFrame } from "../lib/presenter";
 
 type Side = "left" | "right";
+/** Face cam for BuildCompare: a round cam on the seam under the two builds, so the presenter
+ *  stays on screen while saying "on the left… on the right". Use `cam: SEAM_CAM` on the beat
+ *  and `faceCam` on the component (it keeps the captions clear of the cam). */
+export const SEAM_CAM: CamFrame = { x: 830, y: 762, w: 260, h: 260, radius: 130, zoom: 0.44, faceAt: { x: 0.5, y: 0.4 }, float: true };
 export type Footage = { src?: string; kind?: "video" | "image"; startFrom?: number; label: string };
 
 // Footage registry: label → file in public/. Projects register their real recordings
@@ -46,7 +51,8 @@ export const BuildCompare: React.FC<{
   captions?: { side: Side; text: string; at: number; mood?: "good" | "bad" | "neutral" }[];
   verdict?: { text: string; tone?: Tone; at: number }; // badge on the seam
   at?: number;
-}> = ({ title, left, right, focus = [], captions = [], verdict, at = 0 }) => {
+  faceCam?: boolean; // leave room on the seam under the panels for the face cam (beat `cam: SEAM_CAM`)
+}> = ({ title, left, right, focus = [], captions = [], verdict, at = 0, faceCam }) => {
   const t = useSec();
   // which side is focused now (last focus cue before t)
   let cur: Side | "both" = "both";
@@ -68,7 +74,7 @@ export const BuildCompare: React.FC<{
           </div>
           <FootageSlot tone={cfg.tone} footage={cfg.footage} w={W} h={H} />
         </WhiteCard>
-        <div style={{ display: "flex", flexWrap: "wrap", gap: 12, marginTop: 22, minHeight: 60 }}>
+        <div style={{ display: "flex", flexWrap: "wrap", gap: 12, marginTop: 22, minHeight: 60, justifyContent: side === "right" && faceCam ? "flex-end" : "flex-start", ...(faceCam ? (side === "left" ? { paddingRight: 150 } : { paddingLeft: 150 }) : {}) }}>
           {caps.map((c, i) => <CaptionChip key={`${c.text}${i}`} {...c} />)}
         </div>
       </div>

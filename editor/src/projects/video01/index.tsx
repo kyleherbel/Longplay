@@ -20,4 +20,5 @@ export const video01 = {
   beats: [...scene1(T), ...scene2(T), ...scene3(T), ...scene4(T), ...scene5(T), ...scene6(T), ...scene7(T)],
   joints: T.joints,
   punchFrom: T.at("on an independent leaderboard"), // auto punch-ins start after the hook
+  face: { x: 0.49, y: 0.27 }, // presenter's head (fraction of the frame): zoom anchor + where pop-ins sit
 };

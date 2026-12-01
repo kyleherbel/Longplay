@@ -134,17 +134,27 @@ export const BigCaption: React.FC<{ text: string; at?: number; perWord?: number;
 };
 
 /* ------------------------------------------------------------------ PillStack (overlay) */
-export const PillStack: React.FC<{ items: { text: string; at: number; tone?: Tone; icon?: React.ReactNode }[]; anchor?: "bottom" | "bottom-left" }> = ({ items, anchor = "bottom" }) => (
-  <AbsoluteFill style={{ justifyContent: "flex-end", alignItems: anchor === "bottom" ? "center" : "flex-start", padding: "0 80px 90px", fontFamily: theme.sans }}>
-    <div style={{ display: "flex", gap: 18, flexWrap: "wrap", justifyContent: anchor === "bottom" ? "center" : "flex-start" }}>
-      {items.map((it, i) => <PillIn key={i} {...it} />)}
-    </div>
-  </AbsoluteFill>
-);
-const PillIn: React.FC<{ text: string; at: number; tone?: Tone; icon?: React.ReactNode }> = ({ text, at, tone, icon }) => {
+/** Pills appended one per phrase. `anchor` moves the stack so runs of pills don't all sit in
+ *  the same place: a row along the bottom (centre / left / right), a row along the top, or a
+ *  column beside the head ("left" / "right"). */
+export type PillAnchor = "bottom" | "bottom-left" | "bottom-right" | "top" | "left" | "right";
+export const PillStack: React.FC<{ items: { text: string; at: number; tone?: Tone; icon?: React.ReactNode }[]; anchor?: PillAnchor; size?: number }> = ({ items, anchor = "bottom", size = 40 }) => {
+  const column = anchor === "left" || anchor === "right";
+  const justify = anchor === "top" ? "flex-start" : column ? "center" : "flex-end";
+  const align = anchor === "bottom" || anchor === "top" ? "center" : anchor.endsWith("left") ? "flex-start" : "flex-end";
+  return (
+    <AbsoluteFill style={{ justifyContent: justify, alignItems: align, padding: column ? "0 90px 280px" : anchor === "top" ? "76px 80px 0" : "0 80px 90px", fontFamily: theme.sans }}>
+      <div style={{ display: "flex", flexDirection: column ? "column" : "row", gap: 18, flexWrap: column ? "nowrap" : "wrap", justifyContent: align, alignItems: align, maxWidth: column ? 620 : undefined }}>
+        {items.map((it, i) => <PillIn key={i} {...it} size={size} from={anchor === "left" ? "left" : anchor === "right" ? "right" : "below"} />)}
+      </div>
+    </AbsoluteFill>
+  );
+};
+const PillIn: React.FC<{ text: string; at: number; tone?: Tone; icon?: React.ReactNode; size: number; from: "left" | "right" | "below" }> = ({ text, at, tone, icon, size, from }) => {
   const p = usePop(at, 15);
   if (p <= 0) return null;
-  return <div style={blurIn(p, 12)}><Pill text={text} tone={tone} icon={icon} size={40} /></div>;
+  const slide = from === "below" ? {} : { transform: `translateX(${(1 - p) * (from === "left" ? -40 : 40)}px)` };
+  return <div style={{ ...blurIn(p, 12), ...slide }}><Pill text={text} tone={tone} icon={icon} size={size} /></div>;
 };
 
 /* ------------------------------------------------------------------ AgendaPanel (pip layer) */

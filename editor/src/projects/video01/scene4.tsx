@@ -23,12 +23,13 @@
 //  score        full     "so after that first"        ScoreStrip stamp index 0 = Claude
 //  tease        overlay  "but i encourage you"        slow push + Gemini tile "big surprises?"
 import React from "react";
-import { Check, MessageCircle, Star } from "lucide-react";
+import { MessageCircle } from "lucide-react";
 import { Beat } from "../../Edit";
 import { Timeline } from "../../lib/timeline";
-import { BigCaption, PillStack, Roadmap } from "../../components/graphics";
-import { BuildCompare, PromptCard, ScoreStrip } from "../../components/builds";
-import { ShoulderTile } from "../../components/shoulder";
+import { BigCaption, PillStack } from "../../components/graphics";
+import { BuildCompare, PromptCard, ScoreStrip, SEAM_CAM } from "../../components/builds";
+import { ShoulderList, ShoulderTile } from "../../components/shoulder";
+import { CaptionSwap, MiniScore, SectionChip } from "../../components/overlays";
 import { FinishRace, FocusShot, FollowUpChat, PromptMarked } from "../../components/scene4";
 import { BUILDS, ROADMAP, resultsBefore } from "./shared";
 
@@ -57,8 +58,11 @@ export const scene4 = (T: Timeline): Beat[] => {
   // 1. section change → roadmap anchor, step 4 lit
   {
     const s = S, e = at("i went ahead and asked both");
-    add({ id: "s4-roadmap", start: s, end: e, layer: "full", note: "builds section opens → anchor returns",
-      el: <Roadmap title="Gemini 4 Neon vs Claude" steps={ROADMAP} active={3} note="Build 1: the website" at={0} /> });
+    add({ id: "s4-roadmap", start: s, end: e, layer: "overlay", camera: { zoom: [1.0, 1.08] }, note: "builds section opens → section chip + empty scoreboard HUD on the presenter",
+      el: <>
+        <SectionChip index={3} total={ROADMAP.length} label={ROADMAP[3]} at={0.3} />
+        <MiniScore results={resultsBefore(0)} at={0.9} />
+      </> });
   }
   // 2. the real prompt types in while he describes the company
   {
@@ -82,11 +86,11 @@ export const scene4 = (T: Timeline): Beat[] => {
   // 4. what it has to get right → pills over the speaker
   {
     const s = at("in order to get this right"), e = at("now when we went to use neon"), R = r(s);
-    add({ id: "s4-must", start: s, end: e, layer: "overlay",
-      el: <PillStack items={[
-        { text: "Good-looking **design**", at: R(at("design a good")), icon: <Star size={22} /> },
-        { text: "Scroll **animation**", at: R(at("animation that fits")), icon: <Star size={22} /> },
-        { text: "Price calculator that **works**", at: R(at("price calculator")), icon: <Star size={22} /> },
+    add({ id: "s4-must", start: s, end: e, layer: "overlay", camera: { zoom: [1.0, 1.08] }, note: "3 requirements → checklist beside the head",
+      el: <ShoulderList side="left" at={0.2} title="To get this right" items={[
+        { text: "Good-looking **design**", at: R(at("design a good")), mood: "neutral" },
+        { text: "Scroll **animation**", at: R(at("animation that fits")), mood: "neutral" },
+        { text: "Price calculator that **works**", at: R(at("price calculator")), mood: "neutral" },
       ]} /> });
   }
   // 5. Neon needed help → Gemini tile + red pill, punch-in
@@ -101,7 +105,7 @@ export const scene4 = (T: Timeline): Beat[] => {
   // 6. the follow-up, as a chat
   {
     const s = at("it's very first version"), e = at("and then as you can see right here"), R = r(s);
-    add({ id: "s4-follow-chat", start: s, end: e, layer: "full", note: "real allowed follow-up text (notes.md)",
+    add({ id: "s4-follow-chat", start: s, end: e, layer: "full", cam: "bubble-br", note: "real allowed follow-up text (notes.md); face cam in the corner",
       el: <FollowUpChat tone="neon" title="Neon needed **a follow-up**" promptPreview="Build a one-page website for Aurora Trails…" followUp={FOLLOW_UP}
         v1={{ text: "Version 1 stopped **before the trip planner**", at: R(at("stopping before")) }}
         follow={{ at: R(at("ask it to finish")) }}
@@ -110,8 +114,8 @@ export const scene4 = (T: Timeline): Beat[] => {
   // 7. Neon's site, spotlight left; a caption per observation
   {
     const s = at("and then as you can see right here"), e = at("and i think that this actually"), R = r(s);
-    add({ id: "s4-neon-cmp", start: s, end: e, layer: "full", note: "spotlight left; captions on their words",
-      el: <BuildCompare title={TITLE} left={NEON} right={CLAUDE}
+    add({ id: "s4-neon-cmp", start: s, end: e, layer: "full", cam: SEAM_CAM, note: "spotlight left; captions on their words",
+      el: <BuildCompare faceCam title={TITLE} left={NEON} right={CLAUDE}
         focus={[{ at: R(at("neon's website on the left")), side: "left" }]}
         captions={[
           { side: "left", text: "Version 2 (after a follow-up)", at: R(at("neon's website on the left")) + 0.2 },
@@ -129,7 +133,7 @@ export const scene4 = (T: Timeline): Beat[] => {
   // 9. Neon's trip planner, full-frame single side
   {
     const s = at("and if we take a look down here"), e = at("now one of the problems"), R = r(s);
-    add({ id: "s4-neon-plan", start: s, end: e, layer: "full", note: "detail moment → single-side view; stepper 2→4 on 'two to four'",
+    add({ id: "s4-neon-plan", start: s, end: e, layer: "full", cam: "bubble-br", note: "detail moment → single-side view; stepper 2→4 on 'two to four'",
       el: <FocusShot tone="neon" footage={NEON.footage} heading="Trip **planner**" dur={e - s}
         stepper={{ label: "People", from: 2, to: 4, at: R(at("from two to four")) + 0.3 }}
         notes={[
@@ -141,8 +145,8 @@ export const scene4 = (T: Timeline): Beat[] => {
   // 10. the problem: too much text (red captions)
   {
     const s = at("now one of the problems"), e = at("now what we're gonna do"), R = r(s);
-    add({ id: "s4-neon-text", start: s, end: e, layer: "full", note: "caveat → red captions",
-      el: <BuildCompare title={TITLE} left={NEON} right={CLAUDE} at={-1}
+    add({ id: "s4-neon-text", start: s, end: e, layer: "full", cam: SEAM_CAM, note: "caveat → red captions",
+      el: <BuildCompare faceCam title={TITLE} left={NEON} right={CLAUDE} at={-1}
         focus={[{ at: -1, side: "left" }]}
         captions={[
           { side: "left", text: "Way too much **text**", at: R(at("amount of text")), mood: "bad" },
@@ -160,8 +164,8 @@ export const scene4 = (T: Timeline): Beat[] => {
   // 12. Claude's site, spotlight right
   {
     const s = at("as you can see right here the scroll"), e = at("also if we take a look down here"), R = r(s);
-    add({ id: "s4-claude-cmp", start: s, end: e, layer: "full", note: "spotlight right; Neon's text contrast flashes on 'than neon did'",
-      el: <BuildCompare title={TITLE} left={NEON} right={CLAUDE}
+    add({ id: "s4-claude-cmp", start: s, end: e, layer: "full", cam: SEAM_CAM, note: "spotlight right; Neon's text contrast flashes on 'than neon did'",
+      el: <BuildCompare faceCam title={TITLE} left={NEON} right={CLAUDE}
         focus={[
           { at: 0.1, side: "right" },
           { at: R(at("than neon did")), side: "both" },
@@ -180,7 +184,7 @@ export const scene4 = (T: Timeline): Beat[] => {
   // 13. Claude's trip planner, full-frame single side
   {
     const s = at("also if we take a look down here"), e = at("so if we do take a look"), R = r(s);
-    add({ id: "s4-claude-plan", start: s, end: e, layer: "full", note: "detail moment → single-side view",
+    add({ id: "s4-claude-plan", start: s, end: e, layer: "full", cam: "bubble-br", note: "detail moment → single-side view",
       el: <FocusShot tone="claude" footage={CLAUDE.footage} heading="Trip **planner**" dur={e - s}
         notes={[
           { text: "Planner **works**", at: R(at("works really well")), mood: "good" },
@@ -191,8 +195,8 @@ export const scene4 = (T: Timeline): Beat[] => {
   // 14. side by side → verdict on the seam
   {
     const s = at("so if we do take a look"), e = at("now granted"), R = r(s);
-    add({ id: "s4-verdict", start: s, end: e, layer: "full", note: "verdict badge lands on 'win'",
-      el: <BuildCompare title={TITLE} left={NEON} right={CLAUDE}
+    add({ id: "s4-verdict", start: s, end: e, layer: "full", cam: SEAM_CAM, note: "verdict badge lands on 'win'",
+      el: <BuildCompare faceCam title={TITLE} left={NEON} right={CLAUDE}
         focus={[{ at: R(at("definitely gonna win")), side: "right" }]}
         captions={[
           { side: "left", text: "Crowded with text", at: R(at("two designs")), mood: "bad" },
@@ -203,10 +207,10 @@ export const scene4 = (T: Timeline): Beat[] => {
   // 15. both work, design to Claude → pills over the speaker, slow push
   {
     const s = at("now granted"), e = at("now how long did it take"), R = r(s);
-    add({ id: "s4-both-work", start: s, end: e, layer: "overlay", camera: { zoom: [1.0, 1.12] },
-      el: <PillStack items={[
-        { text: "Both websites **work**", at: R(at("both websites do work")), tone: "positive", icon: <Check size={24} strokeWidth={3} /> },
-        { text: "Design: {claude|Claude} wins", at: R(at("design aesthetic")), tone: "claude", icon: <Star size={22} /> },
+    add({ id: "s4-both-work", start: s, end: e, layer: "overlay", camera: { zoom: [1.0, 1.12] }, note: "concession, then the call: one pill, the line swaps",
+      el: <CaptionSwap lines={[
+        { text: "Both websites **work**", at: R(at("both websites do work")) },
+        { text: "Design: **Claude** wins", at: R(at("design aesthetic")) },
       ]} /> });
   }
   // 16. the question
@@ -219,7 +223,7 @@ export const scene4 = (T: Timeline): Beat[] => {
   {
     const s = at("we saw basically"), e = at("so after that first"), R = r(s);
     const go = R(at("was able to finish"));
-    add({ id: "s4-race", start: s, end: e, layer: "full", note: "no time axis: creator states order only",
+    add({ id: "s4-race", start: s, end: e, layer: "full", cam: "bubble-br", note: "no time axis: creator states order only; face cam in the corner",
       el: <FinishRace title="Who finished **first**?" lanes={[
         { tone: "claude", growAt: go - 0.9, growDur: 1.5, len: 0.46, finish: { text: "Finished first", at: R(at("finish first")) } },
         { tone: "neon", growAt: go - 0.9, growDur: R(at("noticeably longer")) + 0.8 - (go - 0.9), len: 0.78,

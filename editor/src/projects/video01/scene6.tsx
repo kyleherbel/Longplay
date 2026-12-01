@@ -23,12 +23,14 @@
 //  16:34 BuildCompare Test 5 both → verdict           "which of these games" / "rather play"
 //  17:21 ScoreStrip stamp #5 = Claude + final totals  "claude is gonna" / "take the w"
 import React from "react";
-import { AlertTriangle, ArrowRight, Check, Gamepad2, Image as ImageIcon, X } from "lucide-react";
+import { ArrowRight, Check, Gamepad2, Image as ImageIcon, X } from "lucide-react";
 import { Beat } from "../../Edit";
 import { Timeline } from "../../lib/timeline";
 import { BigCaption, PillStack, TitleReveal } from "../../components/graphics";
-import { BuildCompare, PromptCard, ScoreStrip } from "../../components/builds";
+import { BuildCompare, PromptCard, ScoreStrip, SEAM_CAM } from "../../components/builds";
 import { ShoulderTile } from "../../components/shoulder";
+import { CaptionSwap, KeywordPop, MiniScore, SectionChip } from "../../components/overlays";
+import { PanelPrompt } from "../../components/facecam";
 import { ReferenceShot } from "../../components/scene6";
 import { BUILDS, resultsBefore } from "./shared";
 
@@ -50,8 +52,11 @@ export const scene6 = (T: Timeline): Beat[] => {
   // 1. anchor: scoreboard returns, build 4 highlighted
   {
     const s = S, e = at("screenshot of a real website");
-    add({ id: "s6-score-in-4", start: s, end: e, layer: "full", note: "anchor returns at new build",
-      el: <ScoreStrip builds={BUILDS} results={resultsBefore(3)} active={3} title="Build 4: **copy a real website**" /> });
+    add({ id: "s6-score-in-4", start: s, end: e, layer: "overlay", note: "new build → build chip + scoreboard HUD on the presenter",
+      el: <>
+        <SectionChip index={3} total={BUILDS.length} label="Build 4: copy a real website" at={0.15} />
+        <MiniScore results={resultsBefore(3)} at={0.5} />
+      </> });
   }
   // 2. input → output pills, Airbnb logo tile when he names it
   {
@@ -84,15 +89,16 @@ export const scene6 = (T: Timeline): Beat[] => {
   // 4. the real prompt
   {
     const s = at("the prompt then asked"), e = at("and getting the general layout");
-    add({ id: "s6-prompt-4", start: s, end: e, layer: "full", el: <PromptCard title="Build 4: **the prompt**" prompt={PROMPT_4} cps={62} /> });
+    add({ id: "s6-prompt-4", start: s, end: e, layer: "pip", cam: "half-right", note: "real prompt typing beside the presenter (panel on the left this time)",
+      el: <PanelPrompt cam="half-right" kicker="Build 4" title="The **prompt**" prompt={PROMPT_4} at={0.7} cps={62} apps={["neon", "claude"]} /> });
   }
   // 5. easy vs hard
   {
     const s = at("and getting the general layout"), e = at("so up first on the left"), R = r(s);
-    add({ id: "s6-easy-hard", start: s, end: e, layer: "overlay",
-      el: <PillStack items={[
-        { text: "General layout: **easy**", at: R(at("general layout")), tone: "positive", icon: <Check {...ic} /> },
-        { text: "Spacing, sizing, small details: **the hard part**", at: R(at("spacing")), tone: "negative", icon: <AlertTriangle size={22} strokeWidth={2.6} /> },
+    add({ id: "s6-easy-hard", start: s, end: e, layer: "overlay", note: "easy vs hard: one pill, the line swaps on 'spacing'",
+      el: <CaptionSwap lines={[
+        { text: "General layout: **easy**", at: R(at("general layout")) },
+        { text: "Small details: **the hard part**", at: R(at("spacing")) },
       ]} /> });
   }
   // 6. Test 4 — Neon's copy (left)
@@ -104,8 +110,8 @@ export const scene6 = (T: Timeline): Beat[] => {
   ];
   {
     const s = at("so up first on the left"), e = at("and if you put this"), R = r(s);
-    add({ id: "s6-test4-neon", start: s, end: e, layer: "full",
-      el: <BuildCompare title="Test 4: **Copy a real website**"
+    add({ id: "s6-test4-neon", start: s, end: e, layer: "full", cam: SEAM_CAM,
+      el: <BuildCompare faceCam title="Test 4: **Copy a real website**"
         left={{ tone: "neon", footage: { label: "Neon's copy" } }} right={{ tone: "claude", footage: { label: "Claude's copy" } }}
         focus={[{ at: R(at("on the left", s)), side: "left" }]}
         captions={neon4Caps(R, false)} /> });
@@ -119,8 +125,8 @@ export const scene6 = (T: Timeline): Beat[] => {
   // 8. Test 4 — Claude's copy (right) → verdict
   {
     const s = at("now up on the right"), e = at("so that brings our total"), R = r(s);
-    add({ id: "s6-test4-claude", start: s, end: e, layer: "full",
-      el: <BuildCompare title="Test 4: **Copy a real website**" at={-1}
+    add({ id: "s6-test4-claude", start: s, end: e, layer: "full", cam: SEAM_CAM,
+      el: <BuildCompare faceCam title="Test 4: **Copy a real website**" at={-1}
         left={{ tone: "neon", footage: { label: "Neon's copy" } }} right={{ tone: "claude", footage: { label: "Claude's copy" } }}
         focus={[{ at: 0, side: "left" }, { at: R(at("on the right", s)), side: "right" }, { at: R(at("i'm gonna give this one")), side: "both" }]}
         captions={[
@@ -135,8 +141,8 @@ export const scene6 = (T: Timeline): Beat[] => {
   // 9. scoreboard stamp: build 4 → Claude (spoken "2-2" is NOT displayed)
   {
     const s = at("so that brings our total"), e = at("very final test");
-    add({ id: "s6-score-4", start: s, end: e, layer: "full", note: "stamp build 4; spoken running total 2-2 not shown (doesn't add up)",
-      el: <ScoreStrip builds={BUILDS} results={resultsBefore(3)} active={4} stamp={{ index: 3, result: "claude", at: 0.35 }} /> });
+    add({ id: "s6-score-4", start: s, end: e, layer: "overlay", note: "stamp build 4 on the scoreboard HUD; spoken running total 2-2 not shown (doesn't add up)",
+      el: <MiniScore results={resultsBefore(3)} stamp={{ index: 3, result: "claude", at: 0.8 }} at={0.15} /> });
   }
   // 10. "the ultimate tiebreaker" → punch on the face (no graphic: the 'tie' framing is the spoken total)
   {
@@ -154,8 +160,8 @@ export const scene6 = (T: Timeline): Beat[] => {
   // 12. Mario Kart comparison: text only (no Nintendo assets)
   {
     const s = at("just like mario kart"), e = at("basically each of these models"), R = r(s);
-    add({ id: "s6-mario", start: s, end: e, layer: "overlay", camera: { zoom: [1.06, 1.14] },
-      el: <PillStack items={[{ text: "Think **Mario Kart**", at: R(at("mario kart")), icon: <Gamepad2 size={24} strokeWidth={2.4} /> }]} /> });
+    add({ id: "s6-mario", start: s, end: e, layer: "overlay", camera: { zoom: [1.06, 1.14] }, note: "the one reference everyone knows → sticker word (text only, no Nintendo assets)",
+      el: <KeywordPop text="Mario Kart" at={R(at("mario kart"))} side="right" /> });
   }
   // 13. the real prompt
   {
@@ -166,7 +172,7 @@ export const scene6 = (T: Timeline): Beat[] => {
   {
     const s = at("it doesn't have to be"), e = at("and up first on the left"), R = r(s);
     add({ id: "s6-experiment", start: s, end: e, layer: "overlay",
-      el: <PillStack items={[
+      el: <PillStack anchor="right" items={[
         { text: "Not a game people **pay** for", at: R(at("people are gonna pay")), tone: "neutral", icon: <X {...ic} /> },
         { text: "Just a **fun experiment**", at: R(at("fun experiment")), icon: <Gamepad2 size={24} strokeWidth={2.4} /> },
       ]} /> });
@@ -182,12 +188,12 @@ export const scene6 = (T: Timeline): Beat[] => {
     { side: "left" as const, text: "Race ends on lap 3", at: R(at("finishes the race")), mood: "good" as const },
   ];
   const t5 = (R: (a: number) => number, focus: { at: number; side: "left" | "right" | "both" }[], captions: React.ComponentProps<typeof BuildCompare>["captions"], a0 = -1) =>
-    <BuildCompare title="Test 5: **3D racing game**" at={a0}
+    <BuildCompare faceCam title="Test 5: **3D racing game**" at={a0}
       left={{ tone: "neon", footage: { label: "Neon's game" } }} right={{ tone: "claude", footage: { label: "Claude's game" } }}
       focus={focus} captions={captions} />;
   {
     const s = at("and up first on the left"), e = at("and overall i like"), R = r(s);
-    add({ id: "s6-test5-neon-a", start: s, end: e, layer: "full", el: t5(R, [{ at: R(at("on the left", s)), side: "left" }], neon5Caps(R), 0) });
+    add({ id: "s6-test5-neon-a", start: s, end: e, layer: "full", cam: SEAM_CAM, el: t5(R, [{ at: R(at("on the left", s)), side: "left" }], neon5Caps(R), 0) });
   }
   // 15b. opinion "I like the overall feel" → face
   {
@@ -197,7 +203,7 @@ export const scene6 = (T: Timeline): Beat[] => {
   }
   {
     const s = at("you'll even see too"), e = at("now one of the problems"), R = r(s);
-    add({ id: "s6-test5-neon-b", start: s, end: e, layer: "full", el: t5(R, [{ at: 0, side: "left" }], neon5Caps(R)) });
+    add({ id: "s6-test5-neon-b", start: s, end: e, layer: "full", cam: SEAM_CAM, el: t5(R, [{ at: 0, side: "left" }], neon5Caps(R)) });
   }
   // 16. the problem: how it looks
   {
@@ -213,7 +219,7 @@ export const scene6 = (T: Timeline): Beat[] => {
   ];
   {
     const s = at("the track and the guards"), e = at("but it is impressive"), R = r(s);
-    add({ id: "s6-test5-looks", start: s, end: e, layer: "full", el: t5(R, [{ at: 0, side: "left" }], looks(R)) });
+    add({ id: "s6-test5-looks", start: s, end: e, layer: "full", cam: SEAM_CAM, el: t5(R, [{ at: 0, side: "left" }], looks(R)) });
   }
   // 17b. "as far as game mechanics go, it got everything right" → face + pill
   {
@@ -224,7 +230,7 @@ export const scene6 = (T: Timeline): Beat[] => {
   // 17c. Claude's game (right)
   {
     const s = at("now let's go ahead and take a quick look"), e = at("it's not really as bland"), R = r(s);
-    add({ id: "s6-test5-claude", start: s, end: e, layer: "full",
+    add({ id: "s6-test5-claude", start: s, end: e, layer: "full", cam: SEAM_CAM,
       el: t5(R, [{ at: 0, side: "left" }, { at: R(at("on the right", s)) - 0.4, side: "right" }], [
         ...looks(R).slice(1),
         { side: "right", text: "Looks a lot **better**", at: R(at("looks a whole lot better")), mood: "good" },
@@ -242,8 +248,8 @@ export const scene6 = (T: Timeline): Beat[] => {
   // 19. which would I rather play → verdict on the seam
   {
     const s = at("so which of these games"), e = at("glaud is gonna go ahead"), R = r(s);
-    add({ id: "s6-test5-verdict", start: s, end: e, layer: "full",
-      el: <BuildCompare title="Which would I rather **play**?" at={-1}
+    add({ id: "s6-test5-verdict", start: s, end: e, layer: "full", cam: SEAM_CAM,
+      el: <BuildCompare faceCam title="Which would I rather **play**?" at={-1}
         left={{ tone: "neon", footage: { label: "Neon's game" } }} right={{ tone: "claude", footage: { label: "Claude's game" } }}
         focus={[{ at: 0, side: "both" }, { at: R(at("rather play glaud's")), side: "right" }]}
         captions={[

@@ -7,7 +7,7 @@
   ./longplay cut <name>                 EDL → 1080p preview → verify words → pause audit → cut-timeline transcript
   ./longplay aroll <name>               1440p A-roll master for the final render (punch-in headroom)
       (then the VISUALS AGENT builds editor/src/projects/<name>/scene*.tsx — see agents/visual-style-guide.md)
-  ./longplay qa                         pacing / overlap checks on every project's beat plan
+  ./longplay qa [name] [--list]         pacing / overlap / presence / variety checks (--list prints every beat)
   ./longplay render <name>              Remotion render → phone-ready audio master (-14 LUFS)
 """
 import json
@@ -76,7 +76,8 @@ def cmd_new(name: str, video: str):
             'import { FOOTAGE } from "./footage";\nimport { scene1 } from "./scene1";\n\n'
             'registerFootage(FOOTAGE);\nexport const T = makeTimeline(transcript as Transcript);\n'
             f'export const {ident} = {{\n  id: "{name}",\n  aroll: "{name}/aroll_master.mp4",\n'
-            '  duration: T.duration,\n  beats: [...scene1(T)],\n  joints: T.joints,\n  punchFrom: 0,\n};\n')
+            '  duration: T.duration,\n  beats: [...scene1(T)],\n  joints: T.joints,\n  punchFrom: 0,\n'
+            '  face: { x: 0.5, y: 0.3 }, // presenter\'s head as a fraction of the frame (check a still and adjust)\n};\n')
         (ep / "cut_transcript.json").write_text(json.dumps({"fps": info["fps"], "duration": 1, "words": [], "sentences": [], "joints": []}))
         reg = EDITOR / "src" / "projects" / "registry.ts"
         s = reg.read_text()
@@ -131,8 +132,8 @@ def cmd_aroll(name: str):
     print(f"✓ 1440p A-roll master linked into the editor: {dst}")
 
 
-def cmd_qa():
-    run("npm", "run", "-s", "qa", cwd=EDITOR)
+def cmd_qa(*args):
+    run("npm", "run", "-s", "qa", "--", *args, cwd=EDITOR)
 
 
 def cmd_render(name: str):

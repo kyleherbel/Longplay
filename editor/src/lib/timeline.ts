@@ -21,7 +21,7 @@ export const makeTimeline = (t: Transcript) => {
         if (N[j] !== toks[k]) break;
         j++; k++;
       }
-      if (k === toks.length) return { s: words[i].s, e: words[j - 1].e };
+      if (k === toks.length) return { s: words[i].s, e: words[j - 1].e, i, j };
     }
     throw new Error(`timeline: phrase not found: "${phrase}" (after ${after.toFixed(2)}s)`);
   };
@@ -33,6 +33,11 @@ export const makeTimeline = (t: Transcript) => {
     at: (phrase: string, after = 0) => find(phrase, after).s,
     /** end time of the phrase */
     end: (phrase: string, after = 0) => find(phrase, after).e,
+    /** every word of the phrase with its own start time — for captions that land word by word */
+    words: (phrase: string, after = 0) => {
+      const m = find(phrase, after);
+      return words.slice(m.i, m.j).filter((w) => norm(w.w) !== "").map((w) => ({ text: w.w.trim(), at: w.s }));
+    },
   };
 };
 
