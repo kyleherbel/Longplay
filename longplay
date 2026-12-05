@@ -2,4 +2,6 @@
 # Longplay CLI wrapper — runs tools/longplay.py inside the project's Python env.
 DIR="$(cd "$(dirname "$0")" && pwd)"
 export PATH="/opt/homebrew/bin:$PATH"
-exec "$DIR/.venv/bin/python" "$DIR/tools/longplay.py" "$@"
+PY="$DIR/.venv/bin/python"
+[ -x "$PY" ] || PY="$DIR/.venv/Scripts/python.exe"   # Windows (Git Bash)
+exec "$PY" "$DIR/tools/longplay.py" "$@"

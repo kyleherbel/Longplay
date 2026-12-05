@@ -14,11 +14,12 @@ def _find(name: str) -> str:
         p = os.path.join(d, name)
         if os.path.exists(p):
             return p
-    raise SystemExit(f"{name} not found — run ./setup.sh (or `brew install ffmpeg`).")
+    hint = "winget install Gyan.FFmpeg" if os.name == "nt" else "brew install ffmpeg"
+    raise SystemExit(f"{name} not found — run setup (or `{hint}`), or set LONGPLAY_{name.upper()}.")
 
 
 FFMPEG = _find("ffmpeg")
 FFPROBE = _find("ffprobe")
 
-# mlx-whisper shells out to plain `ffmpeg`; make sure it's on PATH for child processes.
+# Child tools call plain `ffmpeg`; make sure it's on PATH for child processes.
 os.environ["PATH"] = os.path.dirname(FFMPEG) + os.pathsep + os.environ.get("PATH", "")

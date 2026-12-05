@@ -9,13 +9,15 @@ and transcribe each phrase on its own: Whisper then writes down what was
 actually said, including false starts.
 """
 import json
+import os
 import sys
 
-import mlx_whisper
 import numpy as np
-from mlx_whisper.audio import SAMPLE_RATE, load_audio
 
-MODEL = "mlx-community/whisper-large-v3-turbo"
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import whisper_backend  # noqa: E402  (MLX on Apple Silicon, faster-whisper elsewhere)
+from whisper_backend import SAMPLE_RATE, load_audio  # noqa: E402
+
 VERBATIM_PROMPT = "Um, so, uh, I- I was gonna, like, you know, um... let me, let me start that again. Uh, okay."
 PAD = 0.15          # seconds of context around each phrase
 MIN_CHUNK = 0.30    # ignore blips shorter than this (breaths, clicks)
@@ -76,9 +78,8 @@ def main(audio_path, silences_path, out_path):
     for n, (a, b) in enumerate(chunks):
         lo, hi = max(0.0, a - PAD), min(duration, b + PAD)
         clip = audio[int(lo * SAMPLE_RATE): int(hi * SAMPLE_RATE)].astype(np.float32)
-        r = mlx_whisper.transcribe(clip, path_or_hf_repo=MODEL, word_timestamps=True,
-                                   initial_prompt=VERBATIM_PROMPT, language="en",
-                                   condition_on_previous_text=False, verbose=None)
+        r = whisper_backend.transcribe(clip, word_timestamps=True, initial_prompt=VERBATIM_PROMPT,
+                                       language="en", condition_on_previous_text=False)
         text = " ".join(s["text"].strip() for s in r["segments"]).strip()
         if not text or text.lower() in HALLUCINATIONS:
             segments.append({"s": round(a, 3), "e": round(b, 3), "text": "", "chunk": n,

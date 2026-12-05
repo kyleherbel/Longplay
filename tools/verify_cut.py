@@ -11,10 +11,9 @@ import os
 import sys
 from pathlib import Path
 
-import mlx_whisper  # noqa: E402
-
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import FFMPEG  # noqa: E402
+import whisper_backend  # noqa: E402  (MLX on Apple Silicon, faster-whisper elsewhere)
 
 
 def norm(w):
@@ -37,9 +36,8 @@ def main(project: Path):
     wav = project / "work/preview16k.wav"
     subprocess.run([FFMPEG, "-v", "error", "-y", "-i", str(project / "out/cut_preview.mp4"),
                     "-vn", "-ac", "1", "-ar", "16000", str(wav)], check=True)
-    res = mlx_whisper.transcribe(str(wav), path_or_hf_repo="mlx-community/whisper-large-v3-turbo",
-                                 word_timestamps=True, condition_on_previous_text=False,
-                                 language="en")
+    res = whisper_backend.transcribe(whisper_backend.load_audio(wav), word_timestamps=True,
+                                     condition_on_previous_text=False, language="en")
     got = [{"w": w["word"].strip(), "s": w["start"]} for s in res["segments"] for w in s["words"]]
 
     A = [norm(w["w"]) for w in expected]

@@ -18,6 +18,12 @@ import subprocess
 import sys
 from pathlib import Path
 
+if os.name == "nt" and not sys.flags.utf8_mode:
+    # Windows defaults to the ANSI code page for files and the console; transcripts and logs are UTF-8.
+    # Re-run in UTF-8 mode; the child tools inherit it through PYTHONUTF8.
+    os.environ["PYTHONUTF8"] = "1"
+    raise SystemExit(subprocess.run([sys.executable, "-X", "utf8", *sys.argv]).returncode)
+
 ROOT = Path(__file__).resolve().parent.parent
 TOOLS = ROOT / "tools"
 EDITOR = ROOT / "editor"
@@ -29,7 +35,9 @@ PY = sys.executable
 
 def run(*cmd, cwd=None):
     print("→", " ".join(str(c) for c in cmd), flush=True)
-    subprocess.run([str(c) for c in cmd], check=True, cwd=cwd)
+    cmd = [str(c) for c in cmd]
+    cmd[0] = shutil.which(cmd[0]) or cmd[0]  # Windows: `npm`/`npx` are npm.cmd/npx.cmd
+    subprocess.run(cmd, check=True, cwd=cwd)
 
 
 def proj(name: str) -> Path:
@@ -139,7 +147,10 @@ def cmd_qa(*args):
 def cmd_render(name: str):
     p = proj(name)
     raw = p / "out" / f"{name}_render.mp4"
-    run("npx", "remotion", "render", "src/index.ts", name, raw, "--crf=17", "--log=error", "--timeout=120000", cwd=EDITOR)
+    # LONGPLAY_BROWSER=<path to chrome.exe> renders with an installed Chrome instead of Remotion's own download.
+    browser = [f"--browser-executable={os.environ['LONGPLAY_BROWSER']}"] if os.environ.get("LONGPLAY_BROWSER") else []
+    run("npx", "remotion", "render", "src/index.ts", name, raw, "--crf=17", "--log=error", "--timeout=120000",
+        *browser, cwd=EDITOR)
     run(PY, TOOLS / "master_audio.py", raw, p / "out" / f"{name}_final.mp4")
     print(f"\n✓ final video: {p/'out'/(name + '_final.mp4')}")
 
