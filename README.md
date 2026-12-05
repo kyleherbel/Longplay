@@ -81,6 +81,15 @@ cd Longplay
 ./setup.sh                                   # ffmpeg, Node, Python env, Remotion, logos
 ```
 
+**Windows 10/11:** install the prerequisites once with
+`winget install Gyan.FFmpeg OpenJS.NodeJS Python.Python.3.13 Git.Git`, then in PowerShell run
+`.\setup.ps1` and use `.\longplay …` (the `longplay.cmd` launcher) for every command below.
+Transcription uses [faster-whisper](https://github.com/SYSTRAN/faster-whisper) with the same
+`large-v3-turbo` model. On a PC with an NVIDIA GPU, `setup.ps1` also installs the CUDA 12 libraries
+([`requirements-cuda.txt`](requirements-cuda.txt), ~1 GB) and transcription runs on the GPU, about 10× faster
+than the CPU fallback. Previews encode with NVENC when available, else libx264. To render with your installed
+Chrome instead of Remotion's downloaded one, set `$env:LONGPLAY_BROWSER = "C:\Program Files\Google\Chrome\Application\chrome.exe"`.
+
 Then open the folder in Claude Code and run the slash commands — or drive the pipeline by hand:
 
 ```bash
@@ -189,7 +198,7 @@ Longplay/
 - [ ] Auto-captions burned from the verified transcript (with a brand-name glossary)
 - [ ] Sound design layer (subtle whooshes/clicks on cut-ins)
 - [ ] Short-form cut-downs from the long-form edit
-- [ ] Windows / CUDA transcription backend
+- [x] Windows / CUDA transcription backend (faster-whisper)
 
 ## License
 

@@ -1,0 +1,4 @@
+# Optional, Windows/Linux with an NVIDIA GPU: CUDA 12 libraries for faster-whisper (CTranslate2 4.x).
+# ~1 GB. setup.ps1 installs these when it finds an NVIDIA driver; transcription is ~10x faster than on the CPU.
+nvidia-cublas-cu12==12.9.2.10
+nvidia-cudnn-cu12==9.29.0.40

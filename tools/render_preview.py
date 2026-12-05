@@ -15,6 +15,23 @@ from common import FFMPEG  # noqa: E402
 FADE = 0.012  # 12ms audio fade at every joint -> no clicks/pops
 
 
+def video_codec(bitrate: str):
+    """(input flags, encoder flags): VideoToolbox on macOS, NVENC when it works, else libx264.
+    Override with LONGPLAY_H264_ENCODER (e.g. libx264, h264_nvenc, h264_qsv)."""
+    enc = os.environ.get("LONGPLAY_H264_ENCODER")
+    if not enc:
+        if sys.platform == "darwin":
+            enc = "h264_videotoolbox"
+        else:  # NVENC is listed by most ffmpeg builds even without an NVIDIA GPU: try it on a tiny clip
+            probe = subprocess.run([FFMPEG, "-v", "error", "-f", "lavfi", "-i", "color=s=256x256:d=0.1",
+                                    "-c:v", "h264_nvenc", "-f", "null", "-"], capture_output=True)
+            enc = "h264_nvenc" if probe.returncode == 0 else "libx264"
+    hw = ["-hwaccel", "videotoolbox"] if enc == "h264_videotoolbox" else []
+    extra = ["-preset", "fast", "-pix_fmt", "yuv420p"] if enc == "libx264" else []
+    print(f"  encoder: {enc}", flush=True)
+    return hw, ["-c:v", enc, "-b:v", bitrate, *extra]
+
+
 def main(project: Path, height: int = 1080, bitrate: str = "8M", out_name: str = "cut_preview.mp4"):
     edl = json.loads((project / "edl.json").read_text())
     keeps = edl["keeps"]
@@ -33,12 +50,13 @@ def main(project: Path, height: int = 1080, bitrate: str = "8M", out_name: str =
     graph = out_dir / f"graph_{height}.txt"
     graph.write_text(";\n".join(parts))
     out = out_dir / out_name
+    hw, venc = video_codec(bitrate)
     cmd = [
-        FFMPEG, "-v", "error", "-stats", "-y", "-hwaccel", "videotoolbox",
+        FFMPEG, "-v", "error", "-stats", "-y", *hw,
         "-i", edl["source"],
         "-/filter_complex", str(graph),
         "-map", "[v]", "-map", "[a]",
-        "-c:v", "h264_videotoolbox", "-b:v", bitrate,
+        *venc,
         "-c:a", "aac", "-b:a", "192k",
         "-movflags", "+faststart",
         str(out),

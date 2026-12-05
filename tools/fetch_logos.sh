@@ -5,9 +5,11 @@
 set -euo pipefail
 cd "$(dirname "$0")/../editor/public"
 mkdir -p logos
+# Python only url-quotes the names: prefer the project env (Windows has no real `python3`).
+PY=../../.venv/bin/python; [ -x "$PY" ] || PY=../../.venv/Scripts/python.exe; [ -x "$PY" ] || PY=python3
 fetch() { # <Commons file name> <local name>
-  local url="https://commons.wikimedia.org/wiki/Special:FilePath/$(python3 -c 'import urllib.parse,sys;print(urllib.parse.quote(sys.argv[1]))' "$1")"
-  if [ ! -s "logos/$2" ]; then curl -sfL -A "longplay-asset-fetch/1.0" -o "logos/$2" "$url" && echo "  ✓ $2" || echo "  ✗ $2 (fetch failed)"; fi
+  local url="https://commons.wikimedia.org/wiki/Special:FilePath/$("$PY" -c 'import urllib.parse,sys;print(urllib.parse.quote(sys.argv[1]))' "$1")"
+  if [ ! -s "logos/$2" ]; then curl -sfL --retry 4 --retry-delay 5 -A "longplay-asset-fetch/1.0" -o "logos/$2" "$url" && echo "  ✓ $2" || echo "  ✗ $2 (fetch failed)"; fi
 }
 fetch "Google Gemini icon 2025.svg"     gemini-icon.svg
 fetch "Google Gemini logo 2025.svg"     gemini-wordmark.svg

@@ -6,6 +6,8 @@ the rulebooks describe, and build the graphics in Remotion.
 
 ## The workflow
 1. **Setup (once):** `./setup.sh` (Homebrew, ffmpeg, Node, Python venv, Remotion, logos).
+   On Windows: `.\setup.ps1`, then every `./longplay …` below is `.\longplay …` in PowerShell, and the
+   project Python is `.venv\Scripts\python.exe` instead of `.venv/bin/python`.
 2. **New project:** `./longplay new <name> <raw-video>`.
    Already-cut video? Still run `new` + `prep`, write an empty `removals` list, run `cut` (it only trims dead air), then go to step 6.
 3. **Prep:** `./longplay prep <name>` → verbatim, phrase-by-phrase transcript + silence/breath maps.

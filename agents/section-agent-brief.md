@@ -70,7 +70,7 @@ Project root: the repo root. Remotion project: `editor/` (on macOS run `export P
 3. Every beat must lie inside your range: `start >= <scene start>` and `end <= <scene end>`. Full-screen beats must not overlap each other; an overlay may sit on top of A-roll only (not on a full beat).
 4. Check: `cd editor && npx tsc --noEmit`, then render 15–25 stills across your range
    `npx remotion still src/index.ts Video01 out/s<N>/f<frame>.png --frame=<frame> --log=error` (frame = seconds × 30),
-   combine them into a contact sheet with PIL (`../.venv/bin/python`) and LOOK at it. Fix overlaps, empty stages, empty on-presenter cards, a face cam covering content, text overflow, unreadable sizes (body ≥ 30 px, titles ≥ 70 px), anything off-brand. Iterate.
+   combine them into a contact sheet with PIL (`../.venv/bin/python`; on Windows `..\.venv\Scripts\python.exe`) and LOOK at it. Fix overlaps, empty stages, empty on-presenter cards, a face cam covering content, text overflow, unreadable sizes (body ≥ 30 px, titles ≥ 70 px), anything off-brand. Iterate.
    Run `npm run -s qa -- <project> --list` for the beat list with each beat's rung, the presence split and the variety notes.
    (A whole range fast: `npx remotion render src/index.ts <Composition> out/s<N>/seq --sequence --frames=<from>-<to> --every-nth-frame=60 --scale=0.4 --image-format=jpeg --log=error`.)
    Do NOT render the full video (the lead does the final render).
